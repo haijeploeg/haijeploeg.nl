@@ -1,0 +1,17 @@
+{
+  "name": "haijeploeg.nl",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.4.12",
+    "satori": "^0.63.2",
+    "sharp": "^0.35.5"
+  }
+}

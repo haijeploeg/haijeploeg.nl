@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { getPosts, minutes, fmtDate, hasTalks, type Post } from '../../lib';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // Newest first: the next (newer) post sits before this one, the previous (older) one after it.
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
+const { Content, headings } = await render(post);
+const talks = await hasTalks();
+const contents = headings.filter((h) => h.depth === 2);
+// Generated per post (see src/card.ts): the link-preview image when the post sets no cover. Not shown on the post itself.
+const card = `/writing/${post.id}/card.png`;
+---
+<Base title={post.data.title} description={post.data.description} type="article" image={post.data.cover?.src ?? card}>
+  <article class="container">
+    <header class="post__head">
+      <div class="post__title">
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <dl class="post__meta">
+        <div><dt>Published</dt><dd><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date)}</time></dd></div>
+        <div><dt>Topic</dt><dd>{post.data.topic}</dd></div>
+        <div><dt>Read</dt><dd>{minutes(post)} min</dd></div>
+      </dl>
+      {contents.length > 0 && (
+        <details class="post__toc" id="post-toc">
+          <summary>In this post</summary>
+          <ol class="toc">{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </details>
+      )}
+      </div>
+    </header>
+    {post.data.cover && (
+      <figure class="cover">
+        <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[640, 960, 1312, 1920]} sizes="(min-width: 1440px) 1312px, 100vw" loading="eager" fetchpriority="high" />
+        {post.data.coverCredit && <figcaption>Photo: {post.data.coverCreditUrl ? <a href={post.data.coverCreditUrl}>{post.data.coverCredit}</a> : post.data.coverCredit}</figcaption>}
+      </figure>
+    )}
+    <div class="post__body">
+      <div class="prose">
+        <Content />
+      </div>
+      {contents.length > 0 && (
+        <ol class="toc post__contents" aria-label="In this post">
+          {contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      )}
+    </div>
+    {(older || newer) && (
+      <nav class="post__next" aria-label="More posts">
+        {older ? <a class="post__step" href={`/writing/${older.id}/`} rel="prev"><span>Older post</span>{older.data.title}</a> : <span />}
+        {newer && <a class="post__step post__step--newer" href={`/writing/${newer.id}/`} rel="next"><span>Newer post</span>{newer.data.title}</a>}
+      </nav>
+    )}
+    <p class="post__end">Written by <a href="/about/">{SITE.name}</a>, {SITE.role.toLowerCase()}. More in <a href="/writing/">all writing</a>{talks && <>, <a href="/talks/">talks</a></>} and <a href="/rss.xml">RSS</a>{SITE.email && <>, or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></>}.</p>
+    <p class="visually-hidden" role="status" data-copy-status></p>
+    {contents.length > 0 && <a class="toc-fab" href="#post-toc" data-toc-fab hidden>Contents</a>}
+  </article>
+  <script is:inline>
+    const status = document.querySelector('[data-copy-status]');
+    // Code blocks: a language bar with a named copy button, keyboard-scrollable. Colours come from Shiki.
+    document.querySelectorAll('.prose pre').forEach((pre) => {
+      const code = pre.querySelector('code');
+      // Shiki sets data-language on the pre; plain blocks fall back to the code's class.
+      const lang = pre.dataset.language || (code?.className.match(/language-(\S+)/) || [])[1] || 'text';
+      // No grammar for this language: still dim the comment lines.
+      if (!pre.querySelector('.line span[style]')) pre.querySelectorAll('.line').forEach((l) => { if (/^\s*(#|\/\/|--\s)/.test(l.textContent)) l.classList.add('c'); });
+      pre.tabIndex = 0; pre.setAttribute('aria-label', `${lang} code`);
+      const bar = document.createElement('div'); bar.className = 'code__bar';
+      bar.innerHTML = `<span>${lang}</span><button type="button" aria-label="Copy ${lang} code">Copy</button>`;
+      const btn = bar.querySelector('button');
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(code?.innerText ?? pre.innerText); btn.textContent = 'Copied'; status.textContent = `${lang} code copied`; }
+        catch { btn.textContent = 'Select to copy'; status.textContent = 'Copy failed. Select the code to copy it.'; }
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+      });
+      const wrap = document.createElement('figure'); wrap.className = 'code';
+      pre.replaceWith(wrap); wrap.append(bar, pre);
+      // Fade the right edge while more code is hidden to the right.
+      const clip = () => wrap.classList.toggle('is-clipped', pre.scrollLeft + pre.clientWidth < pre.scrollWidth - 1);
+      pre.addEventListener('scroll', clip, { passive: true }); addEventListener('resize', clip); clip();
+    });
+    // Tables: severity words become coloured labels (critical red, warning orange, info green).
+    document.querySelectorAll('.prose td').forEach((td) => {
+      const sev = td.textContent.trim().toLowerCase();
+      if (['critical', 'warning', 'info'].includes(sev)) td.innerHTML = `<span class="sev sev--${sev}">${td.innerHTML}</span>`;
+    });
+    // A paragraph that is only emphasis (a closing remark) reads as a muted note.
+    document.querySelectorAll('.prose > p').forEach((p) => { const em = p.querySelector(':scope > em:only-child'); if (em && em.textContent.trim() === p.textContent.trim()) p.classList.add('note'); });
+    // Lightbox: a click on a figure shows it full size on the page; a click anywhere or Esc closes it.
+    // Cmd/Ctrl/Shift-click still opens the image itself, and without JavaScript the link does the same.
+    const box = document.createElement('dialog'); box.className = 'lightbox';
+    const touch = matchMedia('(pointer: coarse)').matches;
+    box.innerHTML = `<button class="lightbox__close" type="button" aria-label="Close image">Close</button><img alt=""><p class="lightbox__cap"></p><p class="lightbox__hint">${touch ? 'Tap anywhere to close' : 'Click anywhere or press Esc to close'}</p>`;
+    const boxImg = box.querySelector('img');
+    const boxCap = box.querySelector('.lightbox__cap');
+    box.addEventListener('click', () => box.close());
+    document.body.append(box);
+    const openBox = (e, a, alt) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !box.showModal) return;
+      e.preventDefault();
+      boxImg.src = a.href; boxImg.alt = alt; boxCap.textContent = alt; box.setAttribute('aria-label', alt || 'Image');
+      box.showModal();
+    };
+    // Images: full width, a link to the original, and the alt text as a visible caption.
+    document.querySelectorAll('.prose > p > img:only-child').forEach((img) => {
+      const fig = document.createElement('figure'); fig.className = 'shot';
+      // Diagrams keep a readable size on small screens and scroll sideways instead.
+      const wide = /\.svg|f=svg/.test(img.currentSrc || img.src);
+      if (wide) fig.classList.add('shot--wide');
+      const a = document.createElement('a'); a.href = img.currentSrc || img.src; a.title = 'Show full size';
+      a.append(img.cloneNode(true));
+      if (wide) {
+        const frame = document.createElement('div'); frame.className = 'shot__frame'; frame.append(a); fig.append(frame);
+        const clip = () => frame.classList.toggle('is-clipped', a.scrollLeft + a.clientWidth < a.scrollWidth - 1);
+        a.addEventListener('scroll', clip, { passive: true }); addEventListener('resize', clip); requestAnimationFrame(clip);
+      } else fig.append(a);
+      a.addEventListener('click', (e) => openBox(e, a, img.alt));
+      if (img.alt) { const cap = document.createElement('figcaption'); cap.textContent = img.alt; fig.append(cap); }
+      img.parentElement.replaceWith(fig);
+    });
+    // Section permalinks: the ## marker links to its own heading.
+    document.querySelectorAll('.prose :is(h2, h3)[id]').forEach((h) => {
+      const a = document.createElement('a'); a.className = 'anchor'; a.href = `#${h.id}`;
+      // Hidden from screen readers and the tab order, so the heading keeps its own name; the mouse can still copy the link.
+      a.textContent = h.tagName === 'H2' ? '##' : '###'; a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; a.title = 'Link to this section';
+      h.prepend(a, ' '); h.classList.add('has-anchor');
+    });
+    // Contents rail: the active section is the last heading above 30% of the screen, in both scroll directions.
+    const links = new Map([...document.querySelectorAll('.post__contents a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const heads = [...document.querySelectorAll('.prose h2[id]')];
+    if (links.size) {
+      let ticking = false;
+      const mark = () => {
+        ticking = false;
+        const line = innerHeight * 0.3;
+        const current = heads.filter((h) => h.getBoundingClientRect().top <= line).pop();
+        links.forEach((a, id) => (id === current?.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+      // Small screens: once the contents panel has scrolled out of view above, offer a way back to it.
+      const fab = document.querySelector('[data-toc-fab]'); const toc = document.getElementById('post-toc');
+      if (fab && toc) {
+        new IntersectionObserver(([e]) => { fab.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe(toc);
+        fab.addEventListener('click', () => { toc.open = true; });
+      }
+      mark();
+    }
+  </script>
+</Base>

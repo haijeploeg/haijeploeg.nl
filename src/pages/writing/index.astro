@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Board from '../../components/Board.astro';
+import { getPosts } from '../../lib';
+const posts = await getPosts();
+---
+<Base title="Writing" description="Every post on platform engineering by Haije Ploeg, newest first.">
+  <div class="page-head"><div class="container page-head__inner">
+    <h1 class="cmd cmd--page" aria-label="Writing">ls -lt writing/</h1>
+    <p class="lead">All writing, newest first. Follow along through <a href="/rss.xml">RSS</a>.</p>
+  </div></div>
+  <section class="section">
+    <div class="container">
+      <Board posts={posts} byYear withDesc withCard />
+    </div>
+  </section>
+</Base>

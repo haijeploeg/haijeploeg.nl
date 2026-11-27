@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 420" width="962" height="420" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" role="img" aria-label="Architecture: Kubescape writes VulnerabilityManifests, the exporter turns them into series for the central Prometheus">
+  <!-- Drawn in the site's terminal register: dark in both colour modes, like the code blocks. -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a7a9ae"/>
+    </marker>
+  </defs>
+  <rect width="962" height="420" fill="#1a1b1f"/>
+
+  <!-- every cluster -->
+  <rect x="16" y="16" width="640" height="388" fill="none" stroke="#44464d" stroke-dasharray="6 5"/>
+  <text x="36" y="42" fill="#a7a9ae">every cluster</text>
+
+  <!-- Kubescape operator -->
+  <rect x="36" y="60" width="230" height="176" fill="none" stroke="#f5a524" stroke-width="1.5"/>
+  <text x="52" y="86" fill="#ececea" font-size="13" font-weight="700">Kubescape operator</text>
+  <rect x="52" y="100" width="198" height="58" fill="#23252a"/>
+  <text x="64" y="124" fill="#ececea" font-weight="700">node-agent (eBPF)</text>
+  <text x="64" y="144" fill="#a7a9ae">what containers load</text>
+  <rect x="52" y="168" width="198" height="58" fill="#23252a"/>
+  <text x="64" y="192" fill="#ececea" font-weight="700">kubevuln (Grype)</text>
+  <text x="64" y="212" fill="#a7a9ae">CVEs per image SBOM</text>
+
+  <!-- VulnerabilityManifests -->
+  <rect x="36" y="268" width="230" height="120" fill="none" stroke="#44464d"/>
+  <text x="52" y="294" fill="#ececea" font-size="13" font-weight="700">VulnerabilityManifests</text>
+  <text x="52" y="318" fill="#a7a9ae">per image, and filtered</text>
+  <text x="52" y="338" fill="#a7a9ae">per workload</text>
+  <text x="52" y="358" fill="#a7a9ae">(loaded only)</text>
+  <line x1="151" y1="236" x2="151" y2="264" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- routes and services -->
+  <rect x="306" y="60" width="330" height="80" fill="none" stroke="#44464d"/>
+  <text x="322" y="86" fill="#ececea" font-size="13" font-weight="700">Gateway API, Ingress, Services</text>
+  <text x="322" y="110" fill="#a7a9ae">which workloads are reachable</text>
+  <text x="322" y="128" fill="#a7a9ae">from outside</text>
+
+  <!-- the exporter -->
+  <rect x="306" y="176" width="330" height="212" fill="none" stroke="#f5a524" stroke-width="2"/>
+  <text x="322" y="202" fill="#f5a524" font-size="13" font-weight="700">kubescape-findings-exporter</text>
+  <text x="322" y="224" fill="#a7a9ae">lists the manifests every 5 minutes</text>
+  <text x="322" y="258" fill="#ececea" font-size="11.5">kubescape_image_vulnerability</text>
+  <text x="322" y="280" fill="#ececea" font-size="11.5">kubescape_workload_vulnerability_relevant</text>
+  <text x="322" y="302" fill="#ececea" font-size="11.5">kubescape_workload_exposure_info</text>
+  <text x="322" y="324" fill="#ececea" font-size="11.5">kubescape_cve_kev, _epss_score</text>
+
+  <line x1="266" y1="328" x2="302" y2="328" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="471" y1="140" x2="471" y2="172" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- public feeds -->
+  <rect x="696" y="60" width="250" height="80" fill="none" stroke="#44464d"/>
+  <text x="712" y="86" fill="#ececea" font-size="13" font-weight="700">Public feeds, daily</text>
+  <text x="712" y="110" fill="#a7a9ae">EPSS (FIRST)</text>
+  <text x="712" y="128" fill="#a7a9ae">KEV (CISA)</text>
+  <path d="M696,100 L676,100 L676,236 L640,236" fill="none" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- central monitoring -->
+  <rect x="696" y="176" width="250" height="70" fill="none" stroke="#44464d"/>
+  <text x="712" y="202" fill="#ececea" font-size="13" font-weight="700">Alloy → Prometheus</text>
+  <text x="712" y="226" fill="#a7a9ae">one for all clusters</text>
+  <line x1="636" y1="300" x2="692" y2="230" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="696" y="284" width="115" height="104" fill="none" stroke="#44464d"/>
+  <text x="710" y="310" fill="#ececea" font-size="13" font-weight="700">Grafana</text>
+  <text x="710" y="334" fill="#a7a9ae">CVE</text>
+  <text x="710" y="352" fill="#a7a9ae">dashboard</text>
+
+  <rect x="831" y="284" width="115" height="104" fill="none" stroke="#44464d"/>
+  <text x="845" y="310" fill="#ececea" font-weight="700">Alertmanager</text>
+  <text x="845" y="334" fill="#a7a9ae">one alert per</text>
+  <text x="845" y="352" fill="#a7a9ae">workload</text>
+  <text x="845" y="370" fill="#a7a9ae">container</text>
+
+  <line x1="753" y1="246" x2="753" y2="280" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="888" y1="246" x2="888" y2="280" stroke="#a7a9ae" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

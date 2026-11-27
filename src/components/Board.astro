@@ -1,0 +1,37 @@
+---
+// Posts as `ls -l` output: the file, its title, and its size in minutes.
+// byYear groups the archive under a year heading; withDesc shows each post's one-line description.
+import { type Post, minutes, fmtDate } from '../lib';
+// withCard shows each post's generated card (see src/card.ts) next to its row.
+interface Props { posts: Post[]; byYear?: boolean; withDesc?: boolean; withCard?: boolean }
+const { posts, byYear = false, withDesc = false, withCard = false } = Astro.props;
+const groups = byYear
+  ? [...Map.groupBy(posts, (p) => p.data.date.getFullYear())]
+  : [[null, posts] as const];
+---
+{groups.map(([year, list]) => (
+  <>
+    {year && <h2 class="ls__year">{year}/</h2>}
+    <ol class="ls">
+      {list.map((p, i) => (
+        <li class:list={['ls__row', withCard && 'ls__row--card']} data-reveal style={`--i: ${i}`}>
+          {withCard && (
+            <a class="ls__card" href={`/writing/${p.id}/`} tabindex="-1" aria-hidden="true">
+              <img src={`/writing/${p.id}/card.png`} alt="" width="1200" height="630" loading="lazy">
+            </a>
+          )}
+          <a class="ls__link" href={`/writing/${p.id}/`}>
+            <span class="ls__file">{p.id}.md</span>
+            <span class="ls__title">{p.data.title}</span>
+            {withDesc && <span class="ls__desc">{p.data.description}</span>}
+          </a>
+          <span class="ls__meta">
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time>
+            <span class="ls__min"><b>{minutes(p)}</b> min read</span>
+            <span class="tag">{p.data.topic}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </>
+))}

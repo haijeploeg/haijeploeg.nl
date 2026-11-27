@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import { getCV } from '../lib';
+import { SITE } from '../site';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+// What you do and what you stand for: edit src/about.md.
+import { Content as Readme } from '../about.md';
+const CV = await getCV();
+// Drop a photo at src/assets/profile.jpg (or .jpeg, .png, .webp, .avif) and it shows here; no photo, no frame.
+const photo = Object.values(import.meta.glob<ImageMetadata>('../assets/profile.{jpg,jpeg,png,webp,avif}', { eager: true, import: 'default' }))[0];
+const follow = [{ label: 'RSS', href: '/rss.xml' }, ...SITE.links];
+---
+<Base title="About">
+  <div class="page-head"><div class:list={['container', 'page-head__inner', photo && 'about-head']}>
+    <div class="about-head__text">
+      <h1>{SITE.name}</h1>
+      <p class="lead">{SITE.bio || 'I build the roads other engineers ship on, and write down what I learn doing it.'}</p>
+      <dl class="facts facts--about">
+        <div><dt>Role</dt><dd class="facts__role">{SITE.role}</dd></div>
+        {SITE.location && <div><dt>Based in</dt><dd>{SITE.location}</dd></div>}
+        {SITE.employer && <div><dt>Works at</dt><dd>{SITE.employer}</dd></div>}
+        {SITE.email && <div><dt>Contact</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>}
+        <div><dt>Follow</dt><dd>{follow.map((l, i) => <>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>)}</dd></div>
+      </dl>
+    </div>
+    {photo && (
+      <figure class="portrait">
+        <Image src={photo} alt={`Portrait of ${SITE.name}`} widths={[240, 480, 720]} sizes="(min-width: 40rem) 280px, 96px" loading="eager" />
+      </figure>
+    )}
+  </div></div>
+  <div class="container page-body about-body">
+    <section class="readme" aria-labelledby="readme-title">
+      <h2 id="readme-title" class="cmd cmd--small" aria-label="About me">cat <span class="nowrap">README.md</span></h2>
+      <div class="prose readme__body"><Readme /></div>
+    </section>
+    <section class="cv" aria-labelledby="cv-title">
+      <h2 id="cv-title" class="cmd cmd--small" aria-label="Career">git log <span class="nowrap">--oneline</span> <span class="nowrap">--graph</span></h2>
+      <div class="cv__bar">
+        <p class="cv__hint">One line per role. Open a role for what I did there.</p>
+        <button class="cv__toggle" type="button" data-cv-toggle hidden aria-expanded="false">Expand all</button>
+      </div>
+      <Timeline roles={CV} />
+      <p class="cv__end">
+        <span class="prompt">$</span>
+        Co-organiser of Cloud Native Groningen.{' '}
+        {SITE.email
+          ? <>Want to talk platforms? Mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or follow along via {follow.map((l, i) => <>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>)}.</>
+          : <>Follow along via {follow.map((l, i) => <>{i > 0 && ', '}<a href={l.href}>{l.label}</a></>)}, or <a href="/writing/">read the writing</a>.</>}
+      </p>
+    </section>
+  </div>
+  <script is:inline>
+    // Expand all / Collapse all for the career; without JS every role still opens on its own.
+    (() => {
+      const btn = document.querySelector('[data-cv-toggle]');
+      const roles = [...document.querySelectorAll('.gitlog__details')];
+      if (!btn || !roles.length) return;
+      const sync = () => { const all = roles.every((d) => d.open); btn.textContent = all ? 'Collapse all' : 'Expand all'; btn.setAttribute('aria-expanded', String(all)); };
+      btn.hidden = false;
+      btn.addEventListener('click', () => { const open = !roles.every((d) => d.open); roles.forEach((d) => { d.open = open; }); sync(); });
+      roles.forEach((d) => d.addEventListener('toggle', sync));
+      // [-] at the end of an open role closes it and brings its line back into view.
+      document.querySelectorAll('.gitlog__close').forEach((b) => {
+        b.hidden = false;
+        b.addEventListener('click', () => { const d = b.closest('details'); d.open = false; d.querySelector('summary').scrollIntoView({ block: 'nearest' }); d.querySelector('summary').focus(); });
+      });
+    })();
+    // Sticky README: stick below the header when it fits; otherwise stick once its end is in view,
+    // with the heading pushed fully under the header rather than cut in half by it.
+    (() => {
+      const readme = document.querySelector('.readme');
+      if (!readme) return;
+      const head = readme.querySelector('.cmd');
+      const place = () => {
+        const h = readme.offsetHeight;
+        const top = h + 104 + 32 <= innerHeight ? 104 : Math.min(innerHeight - h - 32, 64 - (head.offsetTop + head.offsetHeight));
+        readme.style.setProperty('--readme-top', `${top}px`);
+      };
+      new ResizeObserver(place).observe(readme);
+      addEventListener('resize', place);
+    })();
+  </script>
+</Base>

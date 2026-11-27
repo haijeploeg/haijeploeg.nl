@@ -1,0 +1,23 @@
+---
+import type { Talk } from '../lib';
+interface Props { talks: Talk[] }
+const { talks } = Astro.props;
+const fmt = (d: string) => d.slice(0, 7);
+// The title links to the talk itself (recording, then slides); a related post keeps its own link below.
+const href = (t: Talk) => t.video || t.slides;
+const kind = (t: Talk) => (t.video ? 'video' : t.slides ? 'slides' : '');
+---
+<ol class="talks" reversed>
+  {talks.map((t) => (
+    <li class="talk">
+      <time datetime={t.date}>{fmt(t.date)}</time>
+      <h3>{href(t) ? <a href={href(t)}>{t.title} <span class="talk__kind">({kind(t)})</span></a> : t.title}</h3>
+      <p class="talk__event">{t.place ? `${t.event}, ${t.place}` : t.event}</p>
+      <ul class="talk__links">
+        {t.slides && <li><a href={t.slides}>Slides</a></li>}
+        {t.video && <li><a href={t.video}>Recording</a></li>}
+        {t.post && <li><a href={`/writing/${t.post}/`}>Related post</a></li>}
+      </ul>
+    </li>
+  ))}
+</ol>

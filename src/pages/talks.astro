@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Talks from '../components/Talks.astro';
+import { getTalks } from '../lib';
+const TALKS = await getTalks();
+// No talks yet: nothing links here, and a direct visit goes home.
+if (!TALKS.length) return Astro.redirect('/');
+---
+<Base title="Talks" description="Conference talks and meetup sessions by Haije Ploeg on platform engineering.">
+  <div class="page-head"><div class="container page-head__inner">
+    <h1 class="cmd cmd--page" aria-label="Talks">history | grep talk</h1>
+    <p class="lead">All talks: sessions on platform engineering, with slides and recordings where they exist.</p>
+  </div></div>
+  <div class="container page-body">
+    <h2 class="visually-hidden">All talks</h2>
+    <Talks talks={TALKS} />
+  </div>
+</Base>

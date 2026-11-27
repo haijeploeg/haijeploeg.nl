@@ -1,0 +1,95 @@
+---
+import { SITE } from '../site';
+import { getNav } from '../lib';
+const NAV = await getNav();
+
+// image: a site-relative URL for link previews (og:image), e.g. a post's cover or its generated card.
+interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article' }
+const { title, description = SITE.description, image, type = 'website' } = Astro.props;
+const pageTitle = title ? `${title}, ${SITE.name}` : `${SITE.name}, platform engineer`;
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(path, Astro.site)}>
+  <meta property="og:type" content={type}>
+  <meta property="og:title" content={title ?? pageTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={new URL(path, Astro.site)}>
+  {image && <meta property="og:image" content={new URL(image, Astro.site)}>}
+  {image && <meta name="twitter:card" content="summary_large_image">}
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script is:inline>
+    // Before first paint: mark JS and apply a saved colour mode, so the page never flashes the wrong one.
+    document.documentElement.classList.add('js');
+    try { const m = localStorage.getItem('mode'); if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m; } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="menubar">
+    <nav class="container menubar__inner" aria-label="Main">
+      <a class="wordmark" href="/" aria-label={`${SITE.name}, home`}><span class="wordmark__path">~/</span>haije-ploeg<span class="cursor" aria-hidden="true"></span></a>
+      <ul class="menubar__links">
+        {NAV.filter((l) => l.label !== 'RSS').map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+      </ul>
+      <button class="mode" type="button" data-mode-toggle aria-label="Colour theme: auto. Switch theme"><span class="mode__label">theme </span><b>auto</b></button>
+    </nav>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__exit"><span class="prompt">$</span> exit<br><span class="footer__closed">Connection to haijeploeg.nl closed.</span></p>
+      <p class="footer__text">
+        {SITE.name} writes about platform engineering for the people who build platforms.
+        Set in JetBrains Mono, built with Astro, readable in any feed reader through <a href="/rss.xml">RSS</a>.
+      </p>
+      <ul class="footer__links">
+        {NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {SITE.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <p class="footer__legal"><small>{new Date().getFullYear()} {SITE.name}</small></p>
+    </div>
+  </footer>
+  <script is:inline>
+    // Colour mode: auto (follows the OS), light, dark. Saved per browser; the shell's `theme` command uses it too.
+    (() => {
+      const root = document.documentElement;
+      const btn = document.querySelector('[data-mode-toggle]');
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      // In auto mode the label also says which mode the OS picked: "auto (dark)".
+      const show = (m) => { if (!btn) return; const label = m === 'auto' ? `auto (${dark.matches ? 'dark' : 'light'})` : m; btn.querySelector('b').textContent = label; const next = order[(order.indexOf(m) + 1) % 3]; btn.setAttribute('aria-label', `Colour theme: ${label}. Switch to ${next}`); btn.title = `Next: ${next}`; };
+      dark.addEventListener('change', () => show(root.dataset.mode || 'auto'));
+      window.setMode = (m) => {
+        if (m === 'auto') delete root.dataset.mode; else root.dataset.mode = m;
+        try { m === 'auto' ? localStorage.removeItem('mode') : localStorage.setItem('mode', m); } catch {}
+        show(m);
+      };
+      const order = ['auto', 'light', 'dark'];
+      show(root.dataset.mode || 'auto');
+      btn?.addEventListener('click', () => window.setMode(order[(order.indexOf(root.dataset.mode || 'auto') + 1) % 3]));
+    })();
+    // The one reveal: list rows settle in as they scroll into view.
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        // Rows already on screen at load show at once; only rows scrolled into view settle in.
+        if (el.getBoundingClientRect().top < innerHeight) { el.style.transition = 'none'; el.classList.add('is-in'); }
+        else io.observe(el);
+      });
+    } else document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  </script>
+</body>
+</html>

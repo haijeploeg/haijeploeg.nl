@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Local design tooling output (screenshots, critique reports, build logs)
+.hallmark/
+.impeccable/

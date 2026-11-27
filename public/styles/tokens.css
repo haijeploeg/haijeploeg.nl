@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* graphite + amber, light mode. Semantic names: bg/fg flip per mode, term-* is the terminal surface (dark in both modes) */
+  --color-bg: oklch(97% 0.003 100); --color-bg-2: oklch(93.5% 0.004 100); --color-bg-3: oklch(99.3% 0.002 100); --color-panel: oklch(90.5% 0.006 100);
+  --color-fg: oklch(20% 0.008 270); --color-fg-2: oklch(33% 0.008 270); --color-muted: oklch(47% 0.008 270);
+  --color-rule: oklch(84% 0.005 270); --color-rule-strong: var(--color-fg);
+  --color-term-bg: oklch(19% 0.008 270); --color-term-fg: oklch(93% 0.004 100); --color-term-muted: oklch(72% 0.006 270); --color-term-rule: oklch(32% 0.008 270);
+  /* amber: the fill and anything on the terminal surface; the text step is darker on light paper for contrast */
+  --color-amber: oklch(79% 0.17 65); --color-signal: oklch(51% 0.14 55); --color-signal-term: var(--color-amber);
+  --color-tag-bg: var(--color-bg-2); --color-tag-fg: var(--color-fg-2);
+  /* syntax colours for code on the terminal surface (dark in both modes): calm, one amber, the rest desaturated */
+  --color-syn-keyword: var(--color-amber); --color-syn-string: oklch(80% 0.09 150); --color-syn-constant: oklch(80% 0.08 240);
+  /* severity labels in post tables: filled chips with dark text, the same in both modes */
+  --color-sev-critical: oklch(64% 0.19 25); --color-sev-warning: oklch(74% 0.16 50); --color-sev-info: oklch(74% 0.14 150);
+  --color-syn-function: oklch(87% 0.07 85); --color-syn-comment: var(--color-term-muted); --color-syn-punct: oklch(72% 0.01 270);
+  --color-accent: var(--color-amber); --color-accent-ink: var(--color-term-bg); --color-focus: oklch(51% 0.14 55); --color-focus-term: var(--color-amber);
+  --font-display: "JetBrains Mono", ui-monospace, monospace; --font-body: var(--font-display); --font-outlier: var(--font-body);
+  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px; --rule-bar: 3px;
+  --tracking-display: -0.045em; --display-weight: 800;
+}
+
+/* Dark mode: the same system re-derived (lighter steps for elevation, amber unchanged in hue) */
+:root[data-mode="dark"] {
+  --color-bg: oklch(17% 0.006 270); --color-bg-2: oklch(21% 0.007 270); --color-bg-3: oklch(24% 0.007 270); --color-panel: oklch(23.5% 0.008 270);
+  --color-fg: oklch(92% 0.004 100); --color-fg-2: oklch(82% 0.005 100); --color-muted: oklch(70% 0.006 270);
+  --color-rule: oklch(32% 0.007 270); --color-rule-strong: oklch(58% 0.006 270);
+  --color-term-bg: oklch(10% 0.006 270); --color-term-rule: oklch(28% 0.007 270);
+  --color-signal: var(--color-amber); --color-focus: var(--color-amber);
+  --color-tag-bg: var(--color-bg-3); --color-tag-fg: var(--color-fg-2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --color-bg: oklch(17% 0.006 270); --color-bg-2: oklch(21% 0.007 270); --color-bg-3: oklch(24% 0.007 270); --color-panel: oklch(23.5% 0.008 270);
+    --color-fg: oklch(92% 0.004 100); --color-fg-2: oklch(82% 0.005 100); --color-muted: oklch(70% 0.006 270);
+    --color-rule: oklch(32% 0.007 270); --color-rule-strong: oklch(58% 0.006 270);
+    --color-term-bg: oklch(10% 0.006 270); --color-term-rule: oklch(28% 0.007 270);
+    --color-signal: var(--color-amber); --color-focus: var(--color-amber);
+    --color-tag-bg: var(--color-bg-3); --color-tag-fg: var(--color-fg-2);
+  }
+}

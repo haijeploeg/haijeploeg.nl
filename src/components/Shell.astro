@@ -1,0 +1,179 @@
+---
+// A working shell on the home page. It opens like a real terminal: a short greeting and a prompt.
+// Without JavaScript it is a printed session with real links instead.
+import { type Post, type Talk, type Role, minutes, fmtDate } from '../lib';
+import { SITE } from '../site';
+
+interface Props { posts: Post[]; talks: Talk[]; cv: Role[] }
+const { posts, talks, cv } = Astro.props;
+const PROMPT = 'haije@ploeg:~$';
+const data = {
+  prompt: PROMPT,
+  name: SITE.name,
+  role: SITE.role,
+  now: SITE.now,
+  posts: posts.map((p) => ({ slug: p.id, title: p.data.title, date: fmtDate(p.data.date), min: minutes(p), topic: p.data.topic })),
+  talks: talks.map((t) => ({ date: t.date.slice(0, 7), title: t.title, event: t.event })),
+  cv: cv.map((r) => ({ when: r.to ? `${r.from}-${r.to}` : `${r.from}-now`, role: r.role, org: r.via ? `${r.org} via ${r.via}` : r.org })),
+};
+---
+<div class="shell term" data-shell data-slot="shell" data-kind="product" data-alt="The working shell, built from the site data">
+  <div class="shell__screen" data-shell-screen>
+    <div class="shell__out" data-shell-out role="log" aria-label="Shell output">
+      <p class="shell__line"><span class="prompt">{PROMPT}</span> whoami</p>
+      <p class="shell__res">{SITE.name}, {SITE.role.toLowerCase()}.</p>
+      <p class="shell__line"><span class="prompt">{PROMPT}</span> ls writing | head -3</p>
+      <ul class="shell__res shell__ls">
+        {data.posts.slice(0, 3).map((p) => (
+          <li><a href={`/writing/${p.slug}/`}>{p.slug}.md</a><span>{p.date}</span></li>
+        ))}
+      </ul>
+    </div>
+    <form class="shell__prompt" data-shell-form autocomplete="off">
+      <label class="prompt" for="shell-cmd" aria-hidden="true">{PROMPT}</label>
+      <span class="shell__field">
+        <input id="shell-cmd" class="shell__input" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Shell command, type help for a list">
+        <span class="shell__mirror" aria-hidden="true"><span data-before></span><span class="shell__caret" data-caret>&nbsp;</span><span data-after></span></span>
+      </span>
+    </form>
+  </div>
+  <p class="visually-hidden" role="status" data-shell-status></p>
+  <script type="application/json" data-shell-data set:html={JSON.stringify(data)} />
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-shell]'); if (!root) return;
+    const screen = root.querySelector('[data-shell-screen]');
+    const out = root.querySelector('[data-shell-out]');
+    const status = root.querySelector('[data-shell-status]');
+    const form = root.querySelector('[data-shell-form]');
+    const input = form.querySelector('input');
+    const before = form.querySelector('[data-before]');
+    const caret = form.querySelector('[data-caret]');
+    const after = form.querySelector('[data-after]');
+    const D = JSON.parse(root.querySelector('[data-shell-data]').textContent);
+    const hist = []; let hi = 0;
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const p = (s, cls = '') => `<p class="shell__res ${cls}">${s}</p>`;
+    const cmd = (c) => `<button type="button" class="shell__cmd" data-cmd="${esc(c)}">${esc(c)}</button>`;
+    const list = (items, cls = '') => `<ul class="shell__res shell__ls ${cls}">${items.join('')}</ul>`;
+    const toBottom = () => { screen.scrollTop = screen.scrollHeight; };
+    const print = (html) => { out.insertAdjacentHTML('beforeend', html); toBottom(); };
+    const go = (href, label) => { print(p(`opening ${esc(label)}…`)); setTimeout(() => { location.href = href; }, 250); };
+    // Without talks, every talks command and hint is left out.
+    const T = D.talks.length > 0;
+    const pages = { writing: '/writing/', ...(T && { talks: '/talks/' }), about: '/about/', '~': '/', home: '/' };
+    const flags = (a) => (a || '').replace(/(^|\s)-{1,2}[\w-]+/g, ' ').trim().toLowerCase();
+    const postLi = (x) => `<li><a href="/writing/${x.slug}/" title="${esc(x.title)}">${esc(x.slug)}.md</a><span>${esc(x.date)}</span></li>`;
+    const talkLi = (t) => `<li><span class="shell__item">${esc(t.title)}, ${esc(t.event)}</span><span>${esc(t.date)}</span></li>`;
+    const match = (q) => D.posts.filter((x) => (x.slug + ' ' + x.title + ' ' + x.topic).toLowerCase().includes(q));
+
+    const cmds = {
+      help: () => list([
+        [T ? 'ls writing|talks' : 'ls writing', T ? 'list posts or talks' : 'list posts'], ['grep <word>', 'search titles and topics'], ['open <word>', 'open a post'],
+        ['cat now.md', 'what I am working on'], ['whoami', 'who writes this'], ['git log', 'career'],
+        [T ? 'cd writing|talks|about' : 'cd writing|about', 'go to a page'], ['theme light|dark|auto', 'colour mode'], ['clear', 'clear the screen (or ctrl+l)'],
+      ].map(([c, d]) => `<li><code>${esc(c)}</code><span>${esc(d)}</span></li>`), 'shell__help'),
+      ls: (a) => {
+        const dir = flags(a).split('|')[0].trim().replace(/\/$/, '');
+        if (!dir || dir === 'writing') return list(D.posts.map(postLi));
+        if (T && dir === 'talks') return list(D.talks.map(talkLi));
+        if (dir === 'about') return p(`about/: try ${cmd('whoami')} or ${cmd('cd about')}`);
+        return p(`ls: ${esc(dir)}: no such directory. Try ${cmd('ls writing')}${T ? ` or ${cmd('ls talks')}` : ''}.`);
+      },
+      grep: (a) => {
+        const q = flags(a); if (!q) return p('usage: grep &lt;word&gt;');
+        if (T && (q === 'talk' || q === 'talks')) return list(D.talks.map(talkLi));
+        const hits = match(q); return hits.length ? list(hits.map(postLi)) : p(`grep: no title or topic mentions "${esc(q)}"`);
+      },
+      cat: (a) => {
+        const f = flags(a);
+        if (f === 'now' || f === 'now.md') return list(D.now.map((l) => `<li><span class="shell__item">${esc(l)}</span></li>`), 'shell__now');
+        if (!f || f === 'latest' || f === 'latest.md') { const x = D.posts[0]; return go(`/writing/${x.slug}/`, x.slug + '.md'); }
+        return cmds.open(f.replace(/\.md$/, ''), 'cat');
+      },
+      open: (a, by = 'open') => {
+        const q = flags(a); if (!q) return p(`usage: ${by} &lt;word from a title&gt;`);
+        const hits = match(q);
+        if (!hits.length) return p(`${by}: nothing matches "${esc(q)}"`);
+        if (hits.length > 1) return p(`${by}: ${hits.length} posts match "${esc(q)}", pick one:`) + list(hits.map(postLi));
+        return go(`/writing/${hits[0].slug}/`, hits[0].slug + '.md');
+      },
+      whoami: () => p(`${esc(D.name)}, ${esc(D.role.toLowerCase())}. More: ${cmd('cd about')}`),
+      git: (a) => (a || '').trim().toLowerCase().startsWith('log')
+        ? list(D.cv.map((r, i) => `<li><span class="shell__item"><span class="shell__graph">*</span>${esc(r.role)} @ ${esc(r.org)}${i === 0 ? ' <b>(HEAD)</b>' : ''}</span><span>${esc(r.when)}</span></li>`))
+        : p(`git: try ${cmd('git log')}`),
+      history: (a) => (!a || /grep\s+talk/i.test(a)) ? list(D.talks.map(talkLi)) : p(`history: try ${cmd('history | grep talk')}`),
+      talks: () => list(D.talks.map(talkLi)),
+      cd: (a) => { const k = (flags(a) || '~').replace(/\/$/, ''); return pages[k] ? go(pages[k], k) : p(`cd: no such page: ${esc(k)}. Try ${T ? 'writing, talks or about' : 'writing or about'}.`); },
+      theme: (a) => { const m = flags(a); return ['light', 'dark', 'auto'].includes(m) ? (window.setMode?.(m), p(`theme set to ${m}`)) : p('usage: theme light|dark|auto'); },
+      clear: () => { out.innerHTML = ''; return ''; },
+      rss: () => p('<a href="/rss.xml">rss.xml</a>, paste it in your feed reader'),
+      sudo: () => p('nice try.'),
+      exit: () => p('logout. (Not really: the menu above still works.)'),
+    };
+    if (!T) { delete cmds.history; delete cmds.talks; }
+    const args = { cd: T ? ['writing', 'talks', 'about'] : ['writing', 'about'], ls: T ? ['writing', 'talks'] : ['writing'], theme: ['light', 'dark', 'auto'], open: D.posts.map((x) => x.slug), git: ['log'], cat: ['now.md', 'latest.md'] };
+
+    // A short summary for screen readers instead of every printed line.
+    const announce = (name, html) => {
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const n = tmp.querySelectorAll('li').length;
+      status.textContent = n ? `${name}: ${n} ${n === 1 ? 'line' : 'lines'} printed` : tmp.textContent.trim();
+    };
+    const echo = (line) => `<p class="shell__line"><span class="prompt">${esc(D.prompt)}</span> ${esc(line)}</p>`;
+
+    const run = (raw) => {
+      const line = raw.trim();
+      if (!line) { print(echo('')); return; }
+      hist.push(line); hi = hist.length;
+      print(echo(line));
+      const [name, ...rest] = line.split(/\s+/);
+      const fn = cmds[name.toLowerCase()];
+      const res = fn ? fn(rest.join(' ')) : p(`command not found: ${esc(name)}. Type ${cmd('help')}.`);
+      if (res) { print(res); announce(name, res); }
+    };
+
+    // The block cursor: the input is invisible, a mirror shows the text with the cursor where the caret is.
+    const sync = () => {
+      const v = input.value, i = input.selectionStart ?? v.length;
+      before.textContent = v.slice(0, i);
+      caret.textContent = v[i] || ' ';
+      after.textContent = v.slice(i + 1);
+    };
+    ['input', 'keyup', 'click', 'select', 'focus'].forEach((t) => input.addEventListener(t, sync));
+    document.addEventListener('selectionchange', () => { if (document.activeElement === input) sync(); });
+
+    // Open like a real terminal: a greeting and an empty prompt. The printed session above is the no-JS fallback.
+    out.innerHTML = p('haijeploeg.nl: notes and talks on platform engineering.') + p(`Type ${cmd('help')} for commands, or ${cmd('ls writing')} to start reading.`, 'shell__muted');
+    root.classList.add('is-live');
+    sync();
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); input.value = ''; sync(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'l') { e.preventDefault(); out.innerHTML = ''; return; }
+      if (e.ctrlKey && e.key.toLowerCase() === 'c' && input.selectionStart === input.selectionEnd) { e.preventDefault(); print(echo(input.value + '^C')); input.value = ''; sync(); return; }
+      if (e.key === 'ArrowUp' && hi > 0) { e.preventDefault(); input.value = hist[--hi]; }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hist.length, hi + 1); input.value = hist[hi] || ''; }
+      else if (e.key === 'Tab' && input.value) {
+        const [name, arg = ''] = input.value.split(/\s+(.*)/);
+        const pool = input.value.includes(' ') ? (args[name] || []).filter((x) => x.startsWith(arg)) : Object.keys(cmds).filter((c) => c.startsWith(name));
+        if (pool.length === 1) { e.preventDefault(); input.value = input.value.includes(' ') ? `${name} ${pool[0]}` : `${pool[0]} `; }
+      }
+      requestAnimationFrame(sync);
+    });
+    // Clickable commands in the output run themselves; a click anywhere else on the screen focuses the prompt.
+    screen.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cmd]');
+      if (b) { run(b.dataset.cmd); input.focus({ preventScroll: true }); return; }
+      if (!e.target.closest('a') && !String(window.getSelection())) input.focus({ preventScroll: true });
+    });
+    // "/" focuses the shell while it is on screen, and leaves the browser's own find alone otherwise.
+    let onScreen = false;
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(root);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && onScreen && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(document.activeElement?.tagName || '')) { e.preventDefault(); input.focus(); }
+    });
+  })();
+</script>

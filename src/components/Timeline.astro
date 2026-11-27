@@ -1,0 +1,48 @@
+---
+// The career as a git graph (`git log --oneline --graph`, drawn with dots like a git GUI): one line per role,
+// the description expands under it. The first current role (the employer, see getCV) is HEAD.
+// Client assignments (`via`) are drawn as a side branch off their employer's line:
+//   *   Platform Engineer @ Warpnet (HEAD)
+//   | * Kubernetes Container Platform Engineer @ DICTU via Warpnet
+//   |/
+//   *   Linux Engineer @ DUO
+import { render } from 'astro:content';
+import type { Role } from '../lib';
+interface Props { roles: Role[] }
+const { roles } = Astro.props;
+const items = await Promise.all(roles.map(async (r) => ({ r, Content: (await render(r.entry)).Content })));
+const head = roles.findIndex((r) => !r.to);
+const orgs = new Set(roles.map((r) => r.org));
+const onBranch = (i: number) => !!roles[i]?.via && orgs.has(roles[i].via!);
+// "DUO (Dienst Uitvoering Onderwijs)" prints as DUO, with the full name on hover and for screen readers.
+const org = (name: string) => name.match(/^(.+?)\s*\((.+)\)$/);
+---
+<ol class="gitlog">
+  {items.map(({ r, Content }, i) => {
+    const o = org(r.org);
+    return (
+      <li class:list={['gitlog__commit', i === head && 'gitlog__commit--head', onBranch(i) && 'gitlog__commit--branch', onBranch(i) && !onBranch(i - 1) && 'gitlog__commit--tip', onBranch(i) && !onBranch(i + 1) && 'gitlog__commit--fork']}>
+        <details class="gitlog__details">
+          <summary class="gitlog__line">
+            <h3 class="gitlog__title">
+              <span class="gitlog__when">{r.to
+                ? <><time datetime={String(r.from)}>{r.from}</time>–<time datetime={String(r.to)}>{r.to}</time></>
+                : <>Since <time datetime={String(r.from)}>{r.from}</time></>}<span class="visually-hidden">: </span></span>
+              <span class="gitlog__what">
+              <span class="gitlog__role">{r.role}</span>
+              <span class="gitlog__org"><span class="visually-hidden">, </span>@ {o ? <abbr title={o[2]}>{o[1]}</abbr> : r.org}{r.via && <span class="gitlog__via"> via {r.via}</span>}</span>
+              {i === head && <span class="gitlog__ref"><span class="visually-hidden">, </span>HEAD</span>}
+              </span>
+            </h3>
+            {r.summary && <span class="gitlog__subject">{r.summary}</span>}
+          </summary>
+          <div class="gitlog__body">
+            <div class="gitlog__msg"><Content /></div>
+            {r.stack && <ul class="gitlog__stack" aria-label="Stack">{r.stack.map((s) => <li class="tag">{s}</li>)}</ul>}
+            <button class="gitlog__close" type="button" hidden>close<span class="visually-hidden"> {r.role}</span></button>
+          </div>
+        </details>
+      </li>
+    );
+  })}
+</ol>
