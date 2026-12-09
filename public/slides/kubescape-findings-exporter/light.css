@@ -1,0 +1,46 @@
+/* Light variant of the deck, for a room too bright for the graphite slides. Linked from both decks with
+   media="not all"; the theme switch (T, or the button on the title slide) turns it on.
+   Paper background, dark ink. Amber stays bright where it is a fill under dark text; where amber, red, blue or
+   green is the text or a line, the darker *-t tone is used so it holds on a washed-out screen. */
+:root{
+  --bg:oklch(97.5% .004 100); --bg-2:oklch(91.5% .006 270); --bg-3:oklch(76% .01 270);
+  --fg:oklch(19% .008 270); --dim:oklch(38% .012 270);
+  --amber-t:oklch(51% .14 55); --red-t:oklch(50% .21 27); --blue-t:oklch(45% .13 250); --green-t:oklch(44% .14 150);
+  --syn-string:oklch(40% .13 150); --syn-constant:oklch(42% .13 250);
+}
+.slide{--accent:var(--amber-t);--line:oklch(19% .008 270 / .3)}
+.slide.amber{--accent:var(--amber-ink)}
+
+.term{background:#fff;color:var(--fg)}
+.term .b,.lang,.switch a,.lead,.arr,.chain i,.hand i,.huge{color:var(--amber-t)}
+.chip.grey{background:var(--bg-3)}
+
+.field .hot{background:var(--amber-t)}
+.tally span:last-child,.funnel .row:last-child .n,.steps div::before,.rows.ask b::before{color:var(--amber-t)}
+.rows.has b::before{color:var(--green-t)}
+
+/* the .lt cut is a white SVG: inked black here */
+.role .logo img.lt{display:block;filter:brightness(0)}
+.role .logo img.dk{display:none}
+.git .yr,.git .on{fill:var(--amber-t)}
+.git .mn,.git .on{stroke:var(--amber-t)}
+
+/* --c is the edge and label (dark tone), --cf the chip fill (bright tone, dark text) */
+.card,.band{--c:var(--amber-t);--cf:var(--amber)}
+.card.red,.band.red{--c:var(--red-t);--cf:var(--red)}
+.card.blue,.band.blue{--c:var(--blue-t);--cf:var(--blue)}
+.card .chip{background:var(--cf)}
+
+.box.warn{border-color:var(--red-t)}
+.box.warn b{color:var(--red-t)}
+
+
+/* the torch cone is drawn over paper here, so it needs more weight */
+.cone polygon{opacity:.38}
+
+.blink .paper{fill:#fff;stroke:var(--fg);stroke-width:3}
+
+.asks small{color:var(--amber-t)}
+.diff{background:#fff}
+.diff .del::before{color:var(--red-t)}
+.diff .add::before{color:var(--green-t)}
