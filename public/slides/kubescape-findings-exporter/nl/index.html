@@ -1145,16 +1145,16 @@ code{font-size:.92em}
   <h2>De geëxporteerde metrics</h2>
   <div class="body">
     <div class="term" style="font-size:27px"><span class="d"># per image-digest: elke CVE, met de fix</span>
-<span class="b">kubescape_image_vulnerability</span>{digest="sha256:aaa…", cve="<span class="c">CVE-2026-1001</span>",
-  severity="critical", package="golang.org/x/net", fixed_version="0.45.0"} 1
+<span class="b">kubescape_image_vulnerability</span>{digest="sha256:aaa…", cve="<span class="c">CVE-2026-42208</span>",
+  severity="critical", package="litellm", fixed_version="1.83.7"} 1
 
 <span class="d"># per container: alleen wat hij laadt</span>
 <span class="b">kubescape_workload_vulnerability_relevant</span>{workload="litellm",
-  digest="sha256:aaa…", cve="<span class="c">CVE-2026-1001</span>"} 1
+  digest="sha256:aaa…", cve="<span class="c">CVE-2026-42208</span>"} 1
 
 <span class="d"># de context</span>
-<span class="b">kubescape_cve_kev</span>{cve="<span class="c">CVE-2026-1001</span>", ransomware="known"} 1
-<span class="b">kubescape_cve_epss_score</span>{cve="<span class="c">CVE-2026-1001</span>"} 0.93
+<span class="b">kubescape_cve_kev</span>{cve="<span class="c">CVE-2026-42208</span>", ransomware="unknown"} 1
+<span class="b">kubescape_cve_epss_score</span>{cve="<span class="c">CVE-2026-42208</span>"} 0.89
 <span class="b">kubescape_workload_exposure_info</span>{workload="litellm", access="<span class="s">public</span>"} 1</div>
   </div>
   <div class="s-notes">
@@ -1281,7 +1281,7 @@ code{font-size:.92em}
   <div class="s-notes">
     <p>Naar Grafana. Maximaal vijf minuten. Eerst Overview: het oordeel leest de actieve alerts, dan de trechter, dan To do today. Klik daarna op één CVE: waar is hij nog meer geladen, en welke versie fixt hem.</p>
     <p>Ging de live demo goed: druk op ↓ om de screenshots over te slaan.</p>
-    <p>Geen Grafana, of weinig tijd: elke druk op → opent één tabblad als screenshot, schermvullend. Synthetische testdata.</p>
+    <p>Geen Grafana, of weinig tijd: elke druk op → opent één tabblad als screenshot, schermvullend. Testdata, maar de CVE's erin zijn echt: ID's, pakketten, fixes en severity's. De bovenste, CVE-2026-42208, is de SQL-injectie in LiteLLM die op de KEV-lijst staat. Welke workload wat heeft, en wat er vannacht veranderde, is in scène gezet.</p>
     <p>1. Overview. Van boven naar beneden: oordeel, trechter, veranderd sinds gisteren, vandaag te doen. Hier 9 CVE's, 7 geladen, 3 misbruikbaar, 2 bereikbaar.</p>
     <p>2. Workloads. Per container: welke CVE's hij laadt, in welk package, en welke versie het fixt. De vraag die het tel-dashboard open liet.</p>
     <p>3. CVEs. Eén rij per CVE, misbruikte eerst, met de fix als geïnstalleerd → gefixt, en waar hij geladen is. De lijst die een team afwerkt als het een base image bumpt.</p>

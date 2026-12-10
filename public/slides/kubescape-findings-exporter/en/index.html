@@ -1145,16 +1145,16 @@ code{font-size:.92em}
   <h2>The exposed metrics</h2>
   <div class="body">
     <div class="term" style="font-size:27px"><span class="d"># per image digest: every CVE, with its fix</span>
-<span class="b">kubescape_image_vulnerability</span>{digest="sha256:aaa…", cve="<span class="c">CVE-2026-1001</span>",
-  severity="critical", package="golang.org/x/net", fixed_version="0.45.0"} 1
+<span class="b">kubescape_image_vulnerability</span>{digest="sha256:aaa…", cve="<span class="c">CVE-2026-42208</span>",
+  severity="critical", package="litellm", fixed_version="1.83.7"} 1
 
 <span class="d"># per container: only what it loads</span>
 <span class="b">kubescape_workload_vulnerability_relevant</span>{workload="litellm",
-  digest="sha256:aaa…", cve="<span class="c">CVE-2026-1001</span>"} 1
+  digest="sha256:aaa…", cve="<span class="c">CVE-2026-42208</span>"} 1
 
 <span class="d"># the context</span>
-<span class="b">kubescape_cve_kev</span>{cve="<span class="c">CVE-2026-1001</span>", ransomware="known"} 1
-<span class="b">kubescape_cve_epss_score</span>{cve="<span class="c">CVE-2026-1001</span>"} 0.93
+<span class="b">kubescape_cve_kev</span>{cve="<span class="c">CVE-2026-42208</span>", ransomware="unknown"} 1
+<span class="b">kubescape_cve_epss_score</span>{cve="<span class="c">CVE-2026-42208</span>"} 0.89
 <span class="b">kubescape_workload_exposure_info</span>{workload="litellm", access="<span class="s">public</span>"} 1</div>
   </div>
   <div class="s-notes">
@@ -1281,7 +1281,7 @@ code{font-size:.92em}
   <div class="s-notes">
     <p>Switch to Grafana. Five minutes at most. Overview first: the verdict reads the firing alerts, then the funnel, then To do today. Then click one CVE: where else is it loaded, and which version fixes it.</p>
     <p>Live demo went fine: press ↓ to skip the screenshots.</p>
-    <p>No Grafana, or short on time: each press of → opens one tab as a screenshot, full screen. Synthetic test data.</p>
+    <p>No Grafana, or short on time: each press of → opens one tab as a screenshot, full screen. Test data, but the CVEs in it are real: IDs, packages, fixes and severities. The top one, CVE-2026-42208, is the LiteLLM SQL injection that is on the KEV list. Which workload has what, and what changed overnight, is staged.</p>
     <p>1. Overview. Top to bottom: verdict, funnel, changed since yesterday, to do today. Here 9 CVEs, 7 loaded, 3 exploitable, 2 exposed.</p>
     <p>2. Workloads. Per container: which CVEs it loads, in which package, and which version fixes it. The question the count dashboard left open.</p>
     <p>3. CVEs. One row per CVE, exploited first, with the fix as installed → fixed, and where it is loaded. The list a team works through when it bumps a base image.</p>
