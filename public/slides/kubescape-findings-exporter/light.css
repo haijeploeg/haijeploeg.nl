@@ -15,7 +15,7 @@
 .term .b,.lang,.switch a,.lead,.arr,.chain i,.hand i,.huge{color:var(--amber-t)}
 .chip.grey{background:var(--bg-3)}
 
-.field .hot{background:var(--amber-t)}
+.field{--hot:var(--amber-t)}
 .tally span:last-child,.funnel .row:last-child .n,.steps div::before,.rows.ask b::before{color:var(--amber-t)}
 .rows.has b::before{color:var(--green-t)}
 
@@ -35,12 +35,10 @@
 .box.warn b{color:var(--red-t)}
 
 
-/* the torch cone is drawn over paper here, so it needs more weight */
-.cone polygon{opacity:.38}
 
 .blink .paper{fill:#fff;stroke:var(--fg);stroke-width:3}
 
 .asks small{color:var(--amber-t)}
 .diff{background:#fff}
-.diff .del::before{color:var(--red-t)}
-.diff .add::before{color:var(--green-t)}
+.diff .del::before,.diff .files b{color:var(--red-t)}
+.diff .add::before,.diff .files span+span b{color:var(--green-t)}

@@ -277,7 +277,7 @@ code{font-size:.92em}
 .hits .pub{background:var(--red);color:var(--amber-ink);font-weight:800}
 .field{position:absolute;right:110px;top:50%;translate:0 -54%;width:740px;display:grid;grid-template-columns:repeat(28,1fr);gap:10px;z-index:1}
 .field span{aspect-ratio:1;border-radius:50%;background:var(--dim);opacity:.14}
-.field .hot{background:var(--amber);opacity:1;transform:scale(1.9);box-shadow:0 0 22px oklch(80% .17 68 / .7)}
+.field .hot{background:var(--hot,var(--amber));opacity:1;transform:scale(1.9);box-shadow:0 0 22px oklch(80% .17 68 / .7)}
 .slide.current .field span{animation:dim 12s var(--d,0s) infinite}
 .slide.current .field .k7{animation-name:dim7}
 .slide.current .field .k3{animation-name:dim3}
@@ -298,12 +298,13 @@ code{font-size:.92em}
 @keyframes dim{0%,18%{opacity:1}22%,96%{opacity:.14}100%{opacity:1}}
 @keyframes dim7{0%,38%{opacity:1}42%,96%{opacity:.14}100%{opacity:1}}
 @keyframes dim3{0%,58%{opacity:1}62%,96%{opacity:.14}100%{opacity:1}}
-@keyframes keep{0%,58%{transform:none;box-shadow:none}65%,93%{transform:scale(1.9);box-shadow:0 0 22px oklch(80% .17 68 / .7)}100%{transform:none;box-shadow:none}}
+@keyframes keep{0%,61%{background:var(--dim);transform:none;box-shadow:none}66%,93%{background:var(--hot,var(--amber));transform:scale(1.9);box-shadow:0 0 22px oklch(80% .17 68 / .7)}100%{background:var(--dim);transform:none;box-shadow:none}}
 
 /* 2 · whoami: portrait, two roles with their logos, and the career as a horizontal git graph */
 .me{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center}
 .me>img{width:300px;height:300px;object-fit:cover;display:block;border-radius:6px;box-shadow:16px 16px 0 var(--amber)}
-.me h2{margin:0 0 28px}
+.me h2{margin:0 0 10px}
+.bio{font:500 30px/1.3 var(--font-mono);color:var(--dim);margin:0 0 30px}
 .roles{display:grid;gap:22px}
 .role{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;font-size:40px;font-weight:700}
 .role small{display:block;font-size:28px;font-weight:400;color:var(--muted)}
@@ -356,22 +357,29 @@ code{font-size:.92em}
 .pods span{font:600 27px/1 var(--font-mono);padding:24px 8px;background:var(--bg-2);color:var(--fg);border-radius:6px;text-align:center;white-space:nowrap;overflow:hidden;position:relative}
 /* the deck script moves the torch: --sx/--sy is where it shines, and .cone runs from Blink's torch to that spot */
 .spot::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle 230px at var(--sx,24%) var(--sy,40%),transparent 50%,oklch(8% .006 270 / .97) 100%)}
+  background:radial-gradient(circle 250px at var(--sx,24%) var(--sy,40%),oklch(85% .15 75 / .14) 0%,oklch(85% .15 75 / .05) 36%,transparent 46%,oklch(8% .006 270 / .97) 100%)}
 /* lit: the lights are on. PHP workloads get an amber frame, the public ones a red label as well */
 .term .q2{opacity:.3;transition:opacity .5s}
 .slide:has(.s2.on) .term .q2{opacity:1}
 .haystack{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:end;position:relative}
 .cone{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.cone polygon{fill:var(--amber);opacity:.22}
+.cone polygon{filter:blur(7px)}
+.cone .lens{fill:var(--amber);filter:blur(9px);opacity:.9;animation:flicker 3s steps(1) infinite reverse}
 .haystack .blink[data-mood] .beam{display:none}
 .pods .needle{transition:background .5s,color .5s}
-.slide:has(.found.on) .pods .needle{background:var(--amber);color:var(--amber-ink);font-weight:800}
+.slide:has(.found.on) .pods .needle{background:var(--amber);color:var(--amber-ink);font-weight:800;overflow:visible;box-shadow:0 0 0 5px oklch(80% .17 68 / .35),0 0 50px oklch(80% .17 68 / .7)}
 
 /* one huge number that counts up (deck script); without script or motion it simply shows the number */
 .huge{font:800 400px/.8 var(--font-display);letter-spacing:-.07em;color:var(--amber);font-variant-numeric:tabular-nums;display:block}
 .bignum{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:center}
 .bignum p{margin:0 0 20px;font-size:44px;line-height:1.2}
 .bignum p b{font-weight:800}
+/* two images side by side: each its number, what was counted, and one line on what is behind it */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.pair .huge{font-size:250px;margin-bottom:28px}
+.pair p{margin:0 0 12px;font-size:38px;line-height:1.25}
+.pair p b{font-weight:800}
+.pair .dim{font-size:32px}
 
 /* four tiles, two by two */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -490,34 +498,53 @@ code{font-size:.92em}
 
 /* demo */
 .demo h1{font-size:300px;line-height:.85;margin:0}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:step}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:step}
 .steps div{counter-increment:step;background:var(--bg-2);border-radius:4px;padding:26px 30px;font:700 34px/1.2 var(--font-display);letter-spacing:-.03em}
 .steps div::before{content:counter(step);display:block;font:800 28px/1 var(--font-mono);color:var(--amber);margin-bottom:14px}
+.steps small{display:block;font:500 24px/1.3 var(--font-mono);letter-spacing:0;color:var(--dim);margin-top:10px}
+.zoom{position:absolute;inset:0;z-index:5;margin:0;padding:28px;box-sizing:border-box;background:var(--bg);transform-origin:var(--o) 74%}
+.zoom.build{opacity:0;transform:scale(.1);transition:opacity .3s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.zoom.build.on{opacity:1;transform:none}
+.zoom img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;background:#fff;border-radius:10px;box-shadow:0 0 0 3px var(--bg-3)}
+.zoom figcaption{position:absolute;right:52px;bottom:48px;font:800 26px/1 var(--font-mono);padding:14px 22px;border-radius:999px;background:var(--amber);color:var(--amber-ink)}
+/* a screenshot taller than the slide scrolls down once, slowly */
+.zoom.tall.on img{animation:pan 9s 1.6s ease-in-out both}
+@keyframes pan{to{object-position:bottom left}}
 /* backup screenshots: one tab per slide, as large as the slide allows */
 .shot{flex:1;min-height:0;background:#fff;border-radius:10px;box-shadow:0 0 0 3px var(--bg-3);overflow:hidden}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
 
 /* before → after */
-/* before and after as a diff: the removed lines stand, the added ones come in on the .after build */
-.diff{display:grid;gap:0;font:600 34px/1.2 var(--font-mono);background:oklch(11% .006 270);border-radius:10px;box-shadow:0 0 0 3px var(--bg-3);overflow:hidden;padding-bottom:12px}
-.diff::before{content:"@@ before.md → after.md @@";padding:14px 28px;margin-bottom:12px;border-bottom:3px solid var(--bg-3);font:500 26px/1.2 var(--font-mono);color:var(--syn-constant)}
-.diff p{margin:0;padding:11px 28px 11px 20px;border-left:8px solid transparent}
-.diff p::before{display:inline-block;width:1.6em;font-weight:800}
-/* the removed lines write themselves in when the slide opens; on the .after build they are struck out and the added lines follow */
-.diff .del{background:color-mix(in oklch,var(--red) 15%,transparent);border-left-color:var(--red);text-decoration:line-through transparent;transition:color .4s,background .4s,text-decoration-color .4s}
+/* before and after as a split diff: the old file on the left, the new one on the right, line by line.
+   The left side writes itself in when the slide opens; the right side follows on the .after build. */
+.diff{font:600 32px/1.25 var(--font-mono);background:oklch(11% .006 270);border-radius:10px;box-shadow:0 0 0 3px var(--bg-3);overflow:hidden}
+.diff>div{display:grid;grid-template-columns:76px 1fr 76px 1fr}
+.diff .files{grid-template-columns:1fr 1fr;background:var(--bg-2);font:700 26px/1 var(--font-mono);border-bottom:3px solid var(--bg-3)}
+.diff .files span{padding:20px 28px;display:flex;justify-content:space-between}
+.diff .files span+span{border-left:3px solid var(--bg-3)}
+.diff .files b{color:var(--red)}
+.diff .files span+span b{color:var(--green)}
+.diff .hunk{display:block;padding:12px 28px;font:500 24px/1 var(--font-mono);color:var(--syn-constant);background:color-mix(in oklch,var(--blue) 12%,transparent)}
+.diff i{font:500 24px/1.67 var(--font-mono);font-style:normal;text-align:right;padding:20px 18px 20px 0;color:var(--dim)}
+.diff p{margin:0;padding:20px 24px}
+.diff p::before{display:inline-block;width:1.4em;font-weight:800}
+.diff .del,.diff .del-n{background:color-mix(in oklch,var(--red) 16%,transparent);transition:opacity .4s}
+.diff .del-n{background:color-mix(in oklch,var(--red) 28%,transparent)}
 .diff .del::before{content:"-";color:var(--red)}
-.slide.current .diff .del{animation:rise .4s .2s both}
-.slide.current .diff .del:nth-child(3){animation-delay:.35s}
-.slide.current .diff .del:nth-child(5){animation-delay:.5s}
-.slide.current .diff .del:nth-child(7){animation-delay:.65s}
-.slide:has(.after.on) .diff .del{color:var(--dim);background:color-mix(in oklch,var(--red) 7%,transparent);text-decoration-color:var(--red)}
-.diff .add{background:color-mix(in oklch,var(--green) 18%,transparent);border-left-color:var(--green);font-weight:800;margin-bottom:12px;opacity:0;transform:translateX(-24px);transition:opacity .45s,transform .45s}
-.diff .add:last-child{margin-bottom:0}
+.diff .add,.diff .add-n{background:color-mix(in oklch,var(--green) 16%,transparent);opacity:0;transition:opacity .45s}
+.diff .add-n{background:color-mix(in oklch,var(--green) 28%,transparent)}
+.diff .add{font-weight:800;border-left:0}
 .diff .add::before{content:"+";color:var(--green)}
-.slide:has(.after.on) .diff .add{opacity:1;transform:none}
-.diff .add:nth-child(4){transition-delay:0.2s}
-.diff .add:nth-child(6){transition-delay:0.4s}
-.diff .add:nth-child(8){transition-delay:0.6s}
+.diff .add-n{border-left:3px solid var(--bg-3)}
+.slide.current .diff .row :is(.del,.del-n){animation:draw .45s .2s both}
+.slide.current .diff .row:nth-child(4) :is(.del,.del-n){animation-delay:.4s}
+.slide.current .diff .row:nth-child(5) :is(.del,.del-n){animation-delay:.6s}
+.slide.current .diff .row:nth-child(6) :is(.del,.del-n){animation-delay:.8s}
+.slide:has(.after.on) .diff :is(.add,.add-n){opacity:1}
+.slide:has(.after.on) .diff .del{color:var(--dim)}
+.diff .row:nth-child(4) :is(.add,.add-n){transition-delay:.2s}
+.diff .row:nth-child(5) :is(.add,.add-n){transition-delay:.4s}
+.diff .row:nth-child(6) :is(.add,.add-n){transition-delay:.6s}
 
 /* closing: two QR codes */
 /* one QR code on each side, far enough apart that a phone at the back picks the one it is pointed at */
@@ -616,7 +643,7 @@ code{font-size:.92em}
   <p class="byline"><b>Haije Ploeg</b> · Warpnet<br>Cloud Native Groningen · 10 December 2026</p>
   <p class="switch"><a class="lang" href="../nl/index.html">Nederlands</a><button type="button" class="theme" title="Switch theme (T)">Light / dark</button></p>
   <div class="s-notes">
-    <p>Let the dots run once while people sit down: 532 CVEs, 253 loaded, 5 exploitable, 2 exposed. Real numbers from our prod cluster.</p>
+    <p>Let the dots run once while people sit down: 532 CVEs, 253 loaded, 5 exploitable, 2 exposed. The two that matter only light up when they are all that is left. Real numbers from our prod cluster.</p>
     <p>One line: this talk is how we got from the first number to the last one.</p>
   </div>
 </section>
@@ -629,6 +656,7 @@ code{font-size:.92em}
       <img src="../img/haije.jpg" alt="Illustrated portrait of Haije Ploeg">
       <div>
         <h2>Haije Ploeg</h2>
+        <p class="bio">33 · father · lives in Heerenveen</p>
         <div class="roles">
           <div class="role"><span class="logo"><img class="dk" src="../img/warpnet-logo-dark.png" alt="Warpnet"><img class="lt" src="../img/warpnet-logo.svg" alt="Warpnet"></span><span>Platform engineer<small>Kubernetes, GitOps, private cloud</small></span></div>
           <div class="role"><span class="logo tile"><img src="../img/cng-logo.png" alt="Cloud Native Groningen"></span><span>Organizer<small>Cloud Native Groningen</small></span></div>
@@ -725,7 +753,7 @@ code{font-size:.92em}
         </div>
       </div>
       <i class="blink" data-mood="torch" style="--s:250px"></i>
-      <svg class="cone" aria-hidden="true"><polygon points=""/></svg>
+      <svg class="cone" aria-hidden="true"><defs><linearGradient id="beam-g" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--amber);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--amber);stop-opacity:.05"/></linearGradient></defs><polygon points="" fill="url(#beam-g)"/><circle class="lens" r="16"/></svg>
     </div>
     <p class="note build found">Found one: <b>nextcloud</b>. Nothing in the name says PHP, or who can <b>reach</b> it.</p>
   </div>
@@ -738,21 +766,20 @@ code{font-size:.92em}
 
 <!-- 6 · scan everything -->
 <section class="slide">
-  <div class="kicker">grype velero/velero:v1.18.2</div>
+  <div class="kicker">grype &lt;image&gt;</div>
   <h2>So: scan everything?</h2>
   <div class="body">
-    <div class="bignum">
-      <span class="huge count" data-to="222">222</span>
-      <div>
-        <p><b>matches.</b> In one image: <code>velero</code>.</p>
-        <p class="build dim"><b style="color:var(--fg)">102</b> of them are repeats: the same <code>stdlib</code> CVEs, once per Go binary.</p>
-        <p class="build dim">The number never goes down.<br>After a week, nobody looks.</p>
-      </div>
+    <div class="pair">
+      <div><span class="huge count" data-to="222">222</span><p><b>matches</b> in <code>velero:v1.18.2</code></p><p class="dim"><b style="color:var(--fg)">102</b> are repeats: the same <code>stdlib</code> CVEs, once per Go binary.</p></div>
+      <div class="build"><span class="huge count" data-to="2105">2,105</span><p><b>CVEs</b> in <code>wordpress:7-php8.3-apache</code></p><p class="dim"><b style="color:var(--fg)">4</b> critical, <b style="color:var(--fg)">238</b> high. The official image.</p></div>
     </div>
+    <p class="note build">The number never goes down. After a week, <b>nobody looks</b>.</p>
+    <p class="src late">velero: Grype, on our cluster · wordpress: public Trivy scan, <a href="https://baseimage.io/docker-security-scanner/report/wordpress/7-php8.3-apache">baseimage.io</a>, 10 December 2026</p>
   </div>
   <div class="s-notes">
     <p>The obvious first step: scan everything. Any scanner gives you a list, and the list is correct.</p>
-    <p>This is one image, velero: 222 matches. 102 of them are the same Go standard library CVEs, reported again for every binary in the image.</p>
+    <p>Two images. Velero, from our own cluster: 222 matches. 102 of them are the same Go standard library CVEs, reported again for every binary in the image.</p>
+    <p>Press: the official WordPress image, the kind PHP2Shell was about. A public scan lists 2,105 CVEs, 4 critical and 238 high. That scan is from this week, not from October, and from another scanner than ours, so do not compare the two numbers.</p>
     <p>Multiply by every image on three clusters. Nobody works through that.</p>
   </div>
 </section>
@@ -798,7 +825,7 @@ code{font-size:.92em}
 <!-- 9 · the landscape -->
 <section class="slide">
   <div class="kicker">ls tools/</div>
-  <h2>Who sees what?</h2>
+  <h2>Overview: open source tools</h2>
   <div class="body">
     <i class="build fill" style="position:absolute" aria-hidden="true"></i>
     <table class="matrix">
@@ -845,7 +872,7 @@ code{font-size:.92em}
 <!-- 11 · the install -->
 <section class="slide">
   <div class="kicker">cat values.yaml</div>
-  <h2>The whole install</h2>
+  <h2>Installing Kubescape</h2>
   <div class="body">
     <div class="cols" style="grid-template-columns:1.1fr 1fr">
       <div class="term"><span class="b">capabilities:</span>
@@ -894,7 +921,7 @@ code{font-size:.92em}
 <!-- 13 · inside Kubescape -->
 <section class="slide">
   <div class="kicker">kubectl get vulnerabilitymanifests -n kubescape</div>
-  <h2>Inside Kubescape</h2>
+  <h2>Kubescape architecture</h2>
   <div class="body">
     <div class="flow" style="grid-template-columns:1fr 60px 1fr 60px 1.25fr 60px .85fr">
       <div class="col">
@@ -925,7 +952,7 @@ code{font-size:.92em}
 <!-- 14 · out of the box -->
 <section class="slide">
   <div class="kicker">curl -s kubescape-exporter:8080/metrics</div>
-  <h2>Out of the box: counts</h2>
+  <h2>The built-in metrics</h2>
   <div class="body" style="gap:20px">
     <div class="term" style="font-size:26px">kubescape_vulnerabilities_relevant_workload_critical{namespace="pf-monitoring", workload="alloy"} <span class="b">2</span></div>
     <div class="arr down">↓</div>
@@ -935,7 +962,7 @@ code{font-size:.92em}
     <p>The top line is one metric from Kubescape's own exporter: a gauge per severity, per workload container. On lab that was 4,736 series.</p>
     <p>Below it is the dashboard we built on those gauges in an afternoon. Every cell in that table is one of those lines.</p>
     <p>It works. alloy loads two relevant criticals. Alert on "greater than zero" and you hear about it.</p>
-    <p>Screenshot is from our test stack with synthetic data.</p>
+    <p>The dashboard picture is rebuilt for this slide and the numbers in it are made up. Only alloy and its two relevant criticals carry the story.</p>
   </div>
 </section>
 
@@ -1002,7 +1029,7 @@ code{font-size:.92em}
 <!-- 17 · the two things Kubescape does not know -->
 <section class="slide">
   <div class="kicker">cat context.md</div>
-  <h2>Two things it does not know</h2>
+  <h2>Two blind spots</h2>
   <div class="body">
     <div class="cols" style="grid-template-columns:1fr 1fr;align-items:stretch;gap:32px">
       <div class="tile build">
@@ -1085,7 +1112,7 @@ code{font-size:.92em}
 <!-- install: what it takes to run the exporter -->
 <section class="slide">
   <div class="kicker">helm show values</div>
-  <h2>One chart, read-only</h2>
+  <h2>Installing the kubescape&#8209;findings&#8209;exporter</h2>
   <div class="body">
     <div class="cols" style="grid-template-columns:1.5fr 1fr">
       <div class="term" style="font-size:24px"><span class="b">helm install</span> kubescape-findings-exporter \
@@ -1115,7 +1142,7 @@ code{font-size:.92em}
 
 <section class="slide">
   <div class="kicker">curl -s findings-exporter:8080/metrics</div>
-  <h2>One series per CVE</h2>
+  <h2>The exposed metrics</h2>
   <div class="body">
     <div class="term" style="font-size:27px"><span class="d"># per image digest: every CVE, with its fix</span>
 <span class="b">kubescape_image_vulnerability</span>{digest="sha256:aaa…", cve="<span class="c">CVE-2026-1001</span>",
@@ -1239,63 +1266,27 @@ code{font-size:.92em}
   <div class="body" style="gap:56px">
     <h1>Demo<span class="hl">.</span></h1>
     <div class="steps">
-      <div>Verdict: what Alertmanager says</div>
-      <div>The funnel</div>
-      <div>To do today</div>
-      <div>One CVE: where else is it loaded?</div>
+      <div>Overview<small>verdict, funnel, to do today</small></div>
+      <div>Workloads<small>what each container loads</small></div>
+      <div>CVEs<small>where else is it loaded?</small></div>
+      <div>Changes<small>since yesterday, and why</small></div>
+      <div>Exposure<small>what is reachable</small></div>
     </div>
   </div>
+  <figure class="zoom build" style="--o:13%"><img src="../img/overview.png" alt="The Overview tab: verdict, exposure status, the funnel from 9 CVEs to 2, what changed since yesterday and today's to-do list"><figcaption>1 · Overview</figcaption></figure>
+  <figure class="zoom build tall" style="--o:31.5%"><img src="../img/workloads.png" alt="The Workloads tab: loaded versus all CVEs per container and every CVE with its fix"><figcaption>2 · Workloads</figcaption></figure>
+  <figure class="zoom build tall" style="--o:50%"><img src="../img/cves.png" alt="The CVEs tab: severity, KEV, EPSS, package with fixed version, exposure and where it is loaded"><figcaption>3 · CVEs</figcaption></figure>
+  <figure class="zoom build tall" style="--o:68.5%"><img src="../img/changes.png" alt="The Changes tab: what changed since yesterday and why"><figcaption>4 · Changes</figcaption></figure>
+  <figure class="zoom build" style="--o:87%"><img src="../img/exposure.png" alt="The Exposure tab: exposed workloads and the risk behind each entry point"><figcaption>5 · Exposure</figcaption></figure>
   <div class="s-notes">
-    <p>Switch to Grafana. Five minutes at most, in this order.</p>
-    <p>1. Overview: the verdict reads the firing alerts, so it says exactly what Alertmanager says.</p>
-    <p>2. The funnel, same four numbers as the previous slide.</p>
-    <p>3. To do today: one row per container, with the reasons as chips.</p>
-    <p>4. Click a CVE: where else is it loaded, and which version fixes it.</p>
-    <p>If Grafana does not cooperate: press E, pick one of the five backup slides after this one, and start the show from there.</p>
-  </div>
-</section>
-
-<!-- backup slides for the demo: skipped in the show, reachable from the edit view (E) -->
-<section class="slide" data-skip>
-  <div class="kicker">open dashboard --tab overview</div>
-  <h2>Overview</h2>
-  <div class="shot"><img src="../img/overview.png" alt="The Overview tab: verdict, exposure status, the funnel from 9 CVEs to 2, what changed since yesterday and today's to-do list"></div>
-  <div class="s-notes">
-    <p>Backup for the demo. Top to bottom: verdict, funnel, changed since yesterday, to do today.</p>
-    <p>Synthetic test data: 9 CVEs, 7 loaded, 3 exploitable, 2 exposed.</p>
-  </div>
-</section>
-<section class="slide" data-skip>
-  <div class="kicker">open dashboard --tab workloads</div>
-  <h2>Workloads</h2>
-  <div class="shot"><img src="../img/workloads.png" alt="The Workloads tab: loaded versus all CVEs per container and every CVE with its fix"></div>
-  <div class="s-notes">
-    <p>Backup. Per container: which CVEs it loads, in which package, and which version fixes it. The question the count dashboard left open.</p>
-  </div>
-</section>
-<section class="slide" data-skip>
-  <div class="kicker">open dashboard --tab cves</div>
-  <h2>CVEs</h2>
-  <div class="shot"><img src="../img/cves.png" alt="The CVEs tab: severity, KEV, EPSS, package with fixed version, exposure and where it is loaded"></div>
-  <div class="s-notes">
-    <p>Backup. One row per CVE, exploited first, with the fix as installed → fixed, and where it is loaded. The list a team works through when it bumps a base image.</p>
-  </div>
-</section>
-<section class="slide" data-skip>
-  <div class="kicker">open dashboard --tab changes</div>
-  <h2>Changes</h2>
-  <div class="shot"><img src="../img/changes.png" alt="The Changes tab: what changed since yesterday and why"></div>
-  <div class="s-notes">
-    <p>Backup. What changed since yesterday and why: a new image, a CVE that got on KEV, a fix that became available.</p>
-    <p>It keeps "now loaded" apart from "new": a restarted pod loads more at startup, which once made 54 CVEs look new on lab.</p>
-  </div>
-</section>
-<section class="slide" data-skip>
-  <div class="kicker">open dashboard --tab exposure</div>
-  <h2>Exposure</h2>
-  <div class="shot"><img src="../img/exposure.png" alt="The Exposure tab: exposed workloads and the risk behind each entry point"></div>
-  <div class="s-notes">
-    <p>Backup. Every workload that can be reached from outside, how, and what it loads behind that entry point.</p>
+    <p>Switch to Grafana. Five minutes at most. Overview first: the verdict reads the firing alerts, then the funnel, then To do today. Then click one CVE: where else is it loaded, and which version fixes it.</p>
+    <p>Live demo went fine: press ↓ to skip the screenshots.</p>
+    <p>No Grafana, or short on time: each press of → opens one tab as a screenshot, full screen. Synthetic test data.</p>
+    <p>1. Overview. Top to bottom: verdict, funnel, changed since yesterday, to do today. Here 9 CVEs, 7 loaded, 3 exploitable, 2 exposed.</p>
+    <p>2. Workloads. Per container: which CVEs it loads, in which package, and which version fixes it. The question the count dashboard left open.</p>
+    <p>3. CVEs. One row per CVE, exploited first, with the fix as installed → fixed, and where it is loaded. The list a team works through when it bumps a base image.</p>
+    <p>4. Changes. What changed since yesterday and why: a new image, a CVE that got on KEV, a fix that became available. It keeps "now loaded" apart from "new": a restarted pod loads more at startup, which once made 54 CVEs look new on lab.</p>
+    <p>5. Exposure. Every workload that can be reached from outside, how, and what it loads behind that entry point.</p>
   </div>
 </section>
 
@@ -1332,19 +1323,17 @@ code{font-size:.92em}
   <h2>Before → after</h2>
   <div class="body">
     <div class="diff">
-      <p class="del">a count per severity</p>
-      <p class="add">every CVE, with its fix</p>
-      <p class="del"><code>kubectl get -o yaml</code>, by hand</p>
-      <p class="add">what each container loads</p>
-      <p class="del">"Where does PHP run?" Go and look</p>
-      <p class="add">one query answers both</p>
-      <p class="del">a number nobody looks at</p>
-      <p class="add">what changed, and why</p>
+      <div class="files"><span>before.md<b>−4</b></span><span>after.md<b>+4</b></span></div>
+      <div class="hunk">@@ -1,4 +1,4 @@</div>
+      <div class="row"><i class="del-n">1</i><p class="del">a count per severity</p><i class="add-n">1</i><p class="add">every CVE, with its fix</p></div>
+      <div class="row"><i class="del-n">2</i><p class="del"><code>kubectl get -o yaml</code>, by hand</p><i class="add-n">2</i><p class="add">what each container loads</p></div>
+      <div class="row"><i class="del-n">3</i><p class="del">"Where does PHP run?" Go and look</p><i class="add-n">3</i><p class="add">one query answers both</p></div>
+      <div class="row"><i class="del-n">4</i><p class="del">a number nobody looks at</p><i class="add-n">4</i><p class="add">what changed, and why</p></div>
     </div>
     <p class="build after" style="height:0;margin:0;overflow:hidden" aria-hidden="true"></p>
   </div>
   <div class="s-notes">
-    <p>Red is where we were in October. Read it, then press for the green lines.</p>
+    <p>Left is where we were in October. Read it, then press for the right-hand side.</p>
     <p>What we wrote ourselves: a 1,500-line Go exporter and a script that generates the dashboard. An AI assistant did most of the typing. We decided what to build and read every diff.</p>
     <p>The scanning is Kubescape, Grype and Syft. The context is two public feeds.</p>
     <p>What it is not: a triage workflow with an audit trail, or ticket integration.</p>
@@ -3320,14 +3309,15 @@ document.querySelectorAll('.field:empty').forEach((el) => {
 document.querySelectorAll('.haystack').forEach((h) => {
   const slide = h.closest('.slide'), spot = h.querySelector('.spot'), blink = h.querySelector('.blink');
   const needle = h.querySelector('.needle'), found = slide.querySelector('.found'), cone = h.querySelector('.cone polygon');
+  const grad = h.querySelector('.cone linearGradient'), lens = h.querySelector('.cone .lens');
   if (!spot || !blink || !cone || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const R = 150;
+  const R = 112;  // the lit pool's radius in the .spot gradient
   let x, y, running = false;
   const frame = (t) => {
     if (!slide.classList.contains('current')) { running = false; return; }
     const s = t / 1000, hit = needle && found && found.classList.contains('on');
-    const tx = hit ? needle.offsetLeft + needle.offsetWidth / 2 : spot.offsetWidth * (0.5 + 0.4 * Math.sin(s * 0.6));
-    const ty = hit ? needle.offsetTop + needle.offsetHeight / 2 : spot.offsetHeight * (0.5 + 0.32 * Math.sin(s * 0.93 + 1));
+    const tx = hit ? needle.offsetLeft + needle.offsetWidth / 2 : spot.offsetWidth * (0.5 + 0.36 * Math.sin(s * 0.6) + 0.06 * Math.sin(s * 1.9));
+    const ty = hit ? needle.offsetTop + needle.offsetHeight / 2 : spot.offsetHeight * (0.5 + 0.3 * Math.sin(s * 0.93 + 1) + 0.05 * Math.sin(s * 2.3));
     x = x === undefined ? tx : x + (tx - x) * 0.07;
     y = y === undefined ? ty : y + (ty - y) * 0.07;
     spot.style.setProperty('--sx', x + 'px');
@@ -3337,6 +3327,8 @@ document.querySelectorAll('.haystack').forEach((h) => {
     const cx = spot.offsetLeft + x, cy = spot.offsetTop + y, d = Math.hypot(cx - bx, cy - by) || 1;
     const nx = -(cy - by) / d * R, ny = (cx - bx) / d * R;
     cone.setAttribute('points', `${bx},${by - 8} ${cx + nx},${cy + ny} ${cx - nx},${cy - ny} ${bx},${by + 8}`);
+    if (grad) { grad.setAttribute('x1', bx); grad.setAttribute('y1', by); grad.setAttribute('x2', cx); grad.setAttribute('y2', cy); }
+    if (lens) { lens.setAttribute('cx', bx); lens.setAttribute('cy', by); }
     requestAnimationFrame(frame);
   };
   const start = () => {
