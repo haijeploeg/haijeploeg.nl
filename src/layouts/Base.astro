@@ -69,8 +69,8 @@ const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
       const root = document.documentElement;
       const btn = document.querySelector('[data-mode-toggle]');
       const dark = matchMedia('(prefers-color-scheme: dark)');
-      // In auto mode the label also says which mode the OS picked: "auto (dark)".
-      const show = (m) => { if (!btn) return; const label = m === 'auto' ? `auto (${dark.matches ? 'dark' : 'light'})` : m; btn.querySelector('b').textContent = label; const next = order[(order.indexOf(m) + 1) % 3]; btn.setAttribute('aria-label', `Colour theme: ${label}. Switch to ${next}`); btn.title = `Next: ${next}`; };
+      // The button shows just the mode; in auto mode the accessible label also says which one the OS picked.
+      const show = (m) => { if (!btn) return; const label = m === 'auto' ? `auto (${dark.matches ? 'dark' : 'light'})` : m; btn.querySelector('b').textContent = m; const next = order[(order.indexOf(m) + 1) % 3]; btn.setAttribute('aria-label', `Colour theme: ${label}. Switch to ${next}`); btn.title = `Next: ${next}`; };
       dark.addEventListener('change', () => show(root.dataset.mode || 'auto'));
       window.setMode = (m) => {
         if (m === 'auto') delete root.dataset.mode; else root.dataset.mode = m;
