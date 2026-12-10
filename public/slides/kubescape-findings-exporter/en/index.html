@@ -643,8 +643,10 @@ code{font-size:.92em}
   <p class="byline"><b>Haije Ploeg</b> · Warpnet<br>Cloud Native Groningen · 10 December 2026</p>
   <p class="switch"><a class="lang" href="../nl/index.html">Nederlands</a><button type="button" class="theme" title="Switch theme (T)">Light / dark</button></p>
   <div class="s-notes">
-    <p>Let the dots run once while people sit down: 532 CVEs, 253 loaded, 5 exploitable, 2 exposed. The two that matter only light up when they are all that is left. Real numbers from our prod cluster.</p>
-    <p>One line: this talk is how we got from the first number to the last one.</p>
+    <p>Let the dots run while people sit down</p>
+    <p>532 CVEs → 253 loaded → 5 exploitable → 2 exposed</p>
+    <p>Real numbers, prod cluster</p>
+    <p>This talk: from the first number to the last</p>
   </div>
 </section>
 
@@ -688,9 +690,10 @@ code{font-size:.92em}
     </svg>
   </div>
   <div class="s-notes">
-    <p>Keep it under a minute. Platform engineer at Warpnet since 2019, and one of the organizers of this meetup.</p>
-    <p>The graph: Warpnet is the main branch. The side branch is the assignments I do from there: KPN, DUO, and DICTU now.</p>
-    <p>This story is about Warpnet's own platform: three Kubernetes clusters on Exoscale called tool, lab and prod.</p>
+    <p>Under a minute</p>
+    <p>Platform engineer at Warpnet since 2019 · co-organizer of this meetup</p>
+    <p>Graph: Warpnet = main branch · side branch = assignments: KPN, DUO, now DICTU</p>
+    <p>Story = Warpnet's own platform: 3 clusters on Exoscale (tool, lab, prod)</p>
   </div>
 </section>
 
@@ -711,11 +714,13 @@ code{font-size:.92em}
     <p class="src">php2shell.com · NCSC-2026-0443 · docs.gitlab.com · docs.litellm.ai · security-tracker.debian.org</p>
   </div>
   <div class="s-notes">
-    <p>This is where the talk starts. 21 October: PHP2Shell, remote code execution in PHP itself, no login needed. Government sites went offline, the NCSC took its own site down.</p>
-    <p>The same day: GitLab with a CVSS 10, and a LiteLLM release with a credential stealer in it. We run all three.</p>
-    <p>And two days later three criticals in the kernel, in the mlx5e network driver.</p>
-    <p>If someone asks what else that week brought: HPE ArubaOS and Azure's Kubernetes configuration service with a 10.0, Drupal Webform.</p>
-    <p>The cards land by themselves. That is what the week felt like.</p>
+    <p>21 Oct: PHP2Shell · RCE in PHP itself, no login</p>
+    <p>Government sites offline · NCSC took its own site down</p>
+    <p>Same day: GitLab CVSS 10 · LiteLLM release with a credential stealer</p>
+    <p>We run all three</p>
+    <p>Two days later: 3 kernel criticals (mlx5e driver)</p>
+    <p>If asked: HPE ArubaOS · Azure Kubernetes config service (10.0) · Drupal Webform</p>
+    <p>Cards land by themselves</p>
   </div>
 </section>
 
@@ -731,9 +736,10 @@ code{font-size:.92em}
     <p class="note build">Honest answer: we could not say right away.</p>
   </div>
   <div class="s-notes">
-    <p>Ask the room first: who could answer these two for their own clusters within five minutes?</p>
-    <p>We could not. The grep in the corner finds pods with php in the name. It misses every image that only has PHP inside.</p>
-    <p>And "reachable" is spread over routes, ingresses and load balancers.</p>
+    <p>Ask the room: who answers these two within 5 minutes?</p>
+    <p>We could not</p>
+    <p>grep finds pods with php in the name · misses PHP inside an image</p>
+    <p>"Reachable": spread over routes, ingresses, load balancers</p>
   </div>
 </section>
 
@@ -758,9 +764,10 @@ code{font-size:.92em}
     <p class="note build found">Found one: <b>nextcloud</b>. Nothing in the name says PHP, or who can <b>reach</b> it.</p>
   </div>
   <div class="s-notes">
-    <p>So we went looking by hand, workload by workload. We knew roughly what ran. Not what was inside each image, and not what was open to the world.</p>
-    <p>Press: the torch stops on one. Nextcloud is a PHP application, and the name does not tell you.</p>
-    <p>Every new CVE that week meant the same search again. That was the trigger to do this properly.</p>
+    <p>Searched by hand, workload by workload</p>
+    <p>Knew what ran · not what was inside · not what was open</p>
+    <p>Press: torch stops · Nextcloud = PHP, the name does not say so</p>
+    <p>Every new CVE: same search again. That was the trigger</p>
   </div>
 </section>
 
@@ -777,10 +784,11 @@ code{font-size:.92em}
     <p class="src late">velero: Grype, on our cluster · wordpress: public Trivy scan, <a href="https://baseimage.io/docker-security-scanner/report/wordpress/7-php8.3-apache">baseimage.io</a>, 10 December 2026</p>
   </div>
   <div class="s-notes">
-    <p>The obvious first step: scan everything. Any scanner gives you a list, and the list is correct.</p>
-    <p>Two images. Velero, from our own cluster: 222 matches. 102 of them are the same Go standard library CVEs, reported again for every binary in the image.</p>
-    <p>Press: the official WordPress image, the kind PHP2Shell was about. A public scan lists 2,105 CVEs, 4 critical and 238 high. That scan is from this week, not from October, and from another scanner than ours, so do not compare the two numbers.</p>
-    <p>Multiply by every image on three clusters. Nobody works through that.</p>
+    <p>Obvious step: scan everything · the list is correct</p>
+    <p>Velero (ours): 222 matches · 102 = same Go stdlib CVEs, once per binary</p>
+    <p>Press: official WordPress image · 2,105 CVEs · 4 critical · 238 high</p>
+    <p>Caveat: public scan, this week, other scanner. Do not compare the two</p>
+    <p>× every image × 3 clusters: nobody works through that</p>
   </div>
 </section>
 
@@ -797,10 +805,12 @@ code{font-size:.92em}
     <p class="note build">Without tooling this is <b>manual work</b>: for every match, in every image, every time.</p>
   </div>
   <div class="s-notes">
-    <p>The list is correct. It leaves out the three things we need to know before a match becomes work.</p>
-    <p>One: does the vulnerable code ever run. Two: is anyone exploiting it. Three: can anyone reach the workload.</p>
-    <p>Each of them can be answered by hand. That is what we did that week in October, and it does not scale.</p>
-    <p>These three are the checklist on the next slide.</p>
+    <p>List is correct · leaves out 3 things</p>
+    <p>1. Does the code ever run?</p>
+    <p>2. Is anyone exploiting it?</p>
+    <p>3. Can anyone reach the workload?</p>
+    <p>By hand it works (October) · does not scale</p>
+    <p>Next slide: these three as a checklist</p>
   </div>
 </section>
 
@@ -816,9 +826,10 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Pause here. This is the question the whole talk hangs on, and it is smaller than "what is vulnerable".</p>
-    <p>To answer it we need three things per CVE. Is the vulnerable code used? Is it exploited in the wild? Can anyone reach the workload?</p>
-    <p>This list comes back. We tick the boxes one by one.</p>
+    <p>Pause. The question of the whole talk</p>
+    <p>Smaller than "what is vulnerable"</p>
+    <p>Per CVE: used? · exploited? · reachable?</p>
+    <p>List comes back · we tick one by one</p>
   </div>
 </section>
 
@@ -838,12 +849,13 @@ code{font-size:.92em}
     <p class="note build pick-on">Only Kubescape uses what a container <b>really opens</b> to <b>shorten its CVE list</b>.</p>
   </div>
   <div class="s-notes">
-    <p>First box: used. Who can tell us? The whole table is up, with every dot still empty. Name the tools first.</p>
-    <p>Image scanners are right for CI: fail the build on a fixable critical. They never see the image run.</p>
-    <p>Runtime tools see everything, but answer another question: is someone attacking us now?</p>
-    <p>NeuVector has both halves, but as far as we could find they do not meet, and it is a whole platform next to Cilium and Kyverno.</p>
-    <p>Press once: the dots fill in, column by column.</p>
-    <p>Press again: Kubescape. CNCF incubating.</p>
+    <p>Box 1: used. Who can tell us?</p>
+    <p>Dots still empty: name the tools first</p>
+    <p>Image scanners: right for CI · never see the image run</p>
+    <p>Runtime tools: see everything · other question (attacked now?)</p>
+    <p>NeuVector: both halves, do not meet (as far as we found) · whole platform next to Cilium and Kyverno</p>
+    <p>Press: dots fill in</p>
+    <p>Press: Kubescape · CNCF incubating</p>
   </div>
 </section>
 
@@ -861,11 +873,11 @@ code{font-size:.92em}
     <p class="note filter build">eBPF records every file a container opens. Kubescape keeps the CVEs in those packages, and calls them <b class="hl">relevant</b>.</p>
   </div>
   <div class="s-notes">
-    <p>This is what makes Kubescape different, so one slide on how it works. Kubescape calls it relevancy.</p>
-    <p>This is every package in one image. Most scanners report CVEs for all of them.</p>
-    <p>Press: Kubescape's node-agent records with eBPF which files the container really opens. Only those packages stay.</p>
-    <p>As far as we could find, the only open source tool that does this. Commercial platforms sell it as a headline feature.</p>
-    <p>The packages here are an illustration, not a real scan.</p>
+    <p>What makes Kubescape different: relevancy</p>
+    <p>All packages in one image · most scanners report all of them</p>
+    <p>Press: node-agent + eBPF sees which files the container really opens · only those stay</p>
+    <p>Only open source tool doing this (as far as we found) · commercial headline feature</p>
+    <p>Packages are an illustration, not a real scan</p>
   </div>
 </section>
 
@@ -893,10 +905,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>The Helm values of the Kubescape operator. Four capabilities and two changes to the defaults.</p>
-    <p>Cleanup: results of images that no longer run are removed every hour instead of every six.</p>
-    <p>Partial relevancy: the node-agent only has a complete profile if it saw the container start. After every node-agent upgrade, all running pods would lose relevancy. The price: what a container opened before the agent watched is missing.</p>
-    <p>Not on the slide: the node-agent learns for up to 24 hours. That is the default, we kept it, so daily jobs are seen too.</p>
+    <p>Helm values of the operator: 4 capabilities · 2 changed defaults</p>
+    <p>Cleanup: every hour instead of every 6</p>
+    <p>Partial relevancy: complete profile only if the agent saw the start</p>
+    <p>Without it: every node-agent upgrade drops relevancy for all running pods</p>
+    <p>Price: what was opened before the agent watched is missing</p>
+    <p>Not on slide: learns up to 24 h (default, kept) · daily jobs are seen</p>
   </div>
 </section>
 
@@ -913,8 +927,8 @@ code{font-size:.92em}
     <p class="sub">First: what does Kubescape give us to work with?</p>
   </div>
   <div class="s-notes">
-    <p>First box ticked. Kubescape knows what is used.</p>
-    <p>Before the other two: how do we get that knowledge out of Kubescape and in front of an engineer?</p>
+    <p>Box 1 ticked: Kubescape knows what is used</p>
+    <p>First: how does that reach an engineer?</p>
   </div>
 </section>
 
@@ -941,11 +955,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Left: the node-agent records what each container opens, and Syft builds an SBOM per image.</p>
-    <p>Middle: kubevuln matches the SBOM against the Grype database, then filters on the profile.</p>
-    <p>Right: three objects in Kubescape's own storage. A manifest per image with every CVE, a filtered one per workload with only loaded packages, and a summary with counts. You can read them with kubectl.</p>
-    <p>A daily CronJob rescans against the newest database, so yesterday's CVE shows up without a new image.</p>
-    <p>Bottom right: Kubescape's own Prometheus exporter only reads the summary.</p>
+    <p>Left: node-agent records opens · Syft builds an SBOM per image</p>
+    <p>Middle: kubevuln matches SBOM against Grype DB · filters on the profile</p>
+    <p>Right, 3 objects: manifest per image (all CVEs) · filtered per workload (loaded only) · summary (counts)</p>
+    <p>Readable with kubectl</p>
+    <p>Daily CronJob rescans: new CVE shows up without a new image</p>
+    <p>Bottom right: built-in exporter reads only the summary</p>
   </div>
 </section>
 
@@ -959,10 +974,10 @@ code{font-size:.92em}
     <div class="window"><img src="../img/builtin-exporter.png" alt="A dashboard on Kubescape's built-in exporter: counts of relevant and all critical and high CVEs, and a table with counts per workload container"></div>
   </div>
   <div class="s-notes">
-    <p>The top line is one metric from Kubescape's own exporter: a gauge per severity, per workload container. On lab that was 4,736 series.</p>
-    <p>Below it is the dashboard we built on those gauges in an afternoon. Every cell in that table is one of those lines.</p>
-    <p>It works. alloy loads two relevant criticals. Alert on "greater than zero" and you hear about it.</p>
-    <p>The dashboard picture is rebuilt for this slide and the numbers in it are made up. Only alloy and its two relevant criticals carry the story.</p>
+    <p>Top line: one gauge per severity per workload container · lab: 4,736 series</p>
+    <p>Dashboard built in an afternoon · every cell = one such line</p>
+    <p>It works: alloy loads 2 relevant criticals · alert on &gt; 0</p>
+    <p>Picture is rebuilt, numbers made up · only alloy's 2 carry the story</p>
   </div>
 </section>
 
@@ -982,10 +997,11 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Then the alert fires, and the first question is: which two? The dashboard cannot say. Neither can the alert.</p>
-    <p>None of the follow-up questions are in the metrics. A count going from 3 to 3 can hide one fixed and one new CVE.</p>
-    <p>So you end up in kubectl get -o yaml. Fine for one curious engineer, nobody does it daily.</p>
-    <p>And the PHP2Shell questions? Not answerable from a count at all.</p>
+    <p>Alert fires: which two? Dashboard and alert cannot say</p>
+    <p>Follow-up questions are not in the metrics</p>
+    <p>3 → 3 can hide one fixed + one new</p>
+    <p>You end up in kubectl get -o yaml · nobody does that daily</p>
+    <p>PHP2Shell questions: impossible from a count</p>
   </div>
 </section>
 
@@ -1020,9 +1036,10 @@ code{font-size:.92em}
     <p class="note build">The data is there. Kubescape just <b>does not export it</b>.</p>
   </div>
   <div class="s-notes">
-    <p>The good news. The summary is counted from the VulnerabilityManifest, and that object has everything.</p>
-    <p>Walk the YAML: which workload, which CVE, which package, which version fixes it. "filtered" means: only loaded packages.</p>
-    <p>So nearly every question from the previous slide is answered here. It just never reaches Prometheus.</p>
+    <p>Good news: the summary is counted from the VulnerabilityManifest</p>
+    <p>Walk the YAML: workload · CVE · package · fix version</p>
+    <p>"filtered" = loaded packages only</p>
+    <p>Nearly every question is answered here · it never reaches Prometheus</p>
   </div>
 </section>
 
@@ -1050,10 +1067,11 @@ code{font-size:.92em}
     <p class="src late">Sources: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov/known-exploited-vulnerabilities-catalog</a> · <a href="https://www.first.org/epss/">first.org/epss</a></p>
   </div>
   <div class="s-notes">
-    <p>Two boxes left, and neither is in Kubescape. Neither is far away.</p>
-    <p>Exploited: CISA publishes KEV as JSON, FIRST publishes EPSS as a daily CSV. KEV is "happening now", EPSS is "how likely soon".</p>
-    <p>Reachable: follow Gateway API routes, Ingresses and LoadBalancer Services through the EndpointSlices to the pods. Public if the load balancer has no source ranges, restricted if it has, unknown for the rest.</p>
-    <p>A firewall outside the cluster is invisible to it. An annotation on the Gateway or Service corrects that.</p>
+    <p>2 boxes left · neither in Kubescape · neither far away</p>
+    <p>Exploited: KEV (CISA, JSON) = happening now · EPSS (FIRST, daily CSV) = how likely soon</p>
+    <p>Reachable: Gateway API routes, Ingresses, LoadBalancer Services → EndpointSlices → pods</p>
+    <p>public = no source ranges · restricted = with · unknown = the rest</p>
+    <p>Firewall outside the cluster is invisible · annotation on Gateway or Service corrects it</p>
   </div>
 </section>
 
@@ -1070,9 +1088,9 @@ code{font-size:.92em}
     <p class="sub">Now bring them together, in the tools we already watch.</p>
   </div>
   <div class="s-notes">
-    <p>We know where every answer lives. They are in three different places.</p>
-    <p>We looked at Dependency-Track and Kubescape's Headlamp plugin. One is a second CVE engine without relevancy, the other a UI per cluster.</p>
-    <p>Prometheus, Grafana and Alertmanager already watch all three clusters. So: put it there.</p>
+    <p>Every answer known · in 3 places</p>
+    <p>Looked at: Dependency-Track (second CVE engine, no relevancy) · Headlamp plugin (UI per cluster)</p>
+    <p>Prometheus, Grafana, Alertmanager already watch all 3 clusters: put it there</p>
   </div>
 </section>
 
@@ -1100,11 +1118,12 @@ code{font-size:.92em}
     <p class="note">About <b>1,500 lines of Go</b>. One pod per cluster. Open source.</p>
   </div>
   <div class="s-notes">
-    <p>One Go binary per cluster, doing one thing in a loop.</p>
-    <p>Every five minutes it lists the manifests, the cluster objects and the summaries, builds the complete set of series and swaps it in at once. Only if every list succeeded.</p>
-    <p>So a scrape never sees half a list. If a list fails, the old snapshot stays and a timestamp metric stops moving. We alert on that.</p>
-    <p>The feeds are downloaded once a day, and only published for CVEs that exist on the cluster.</p>
-    <p>Everything right of the exporter was already running.</p>
+    <p>One Go binary per cluster · one loop</p>
+    <p>Every 5 min: list manifests, cluster objects, summaries · build full set · swap at once</p>
+    <p>Only if every list succeeded · a scrape never sees half a list</p>
+    <p>List fails: old snapshot stays · timestamp metric stops · we alert on that</p>
+    <p>Feeds: once a day · only for CVEs on the cluster</p>
+    <p>Everything right of the exporter already ran</p>
   </div>
 </section>
 
@@ -1132,11 +1151,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Installing it is one Helm chart, in the namespace of the Kubescape operator.</p>
-    <p>What it may do: get and list, nothing else. A Role for the manifests in that namespace, a ClusterRole for pods, Services, ReplicaSets, routes, Ingresses and EndpointSlices. No Secrets, no write verbs.</p>
-    <p>What you can set: the lowest severity it exports, the interval, the feed URLs if your cluster needs a mirror, and the access of a gateway that sits behind a firewall outside the cluster.</p>
-    <p>ServiceMonitor and PrometheusRule are off by default. Switch them on if you run the Prometheus operator.</p>
-    <p>One pod: it asks 50m CPU and 256Mi, and it needs outbound access for the two feeds.</p>
+    <p>One Helm chart · in the Kubescape operator namespace</p>
+    <p>Rights: get + list only · no Secrets · no write verbs</p>
+    <p>Role: manifests · ClusterRole: pods, Services, ReplicaSets, routes, Ingresses, EndpointSlices</p>
+    <p>Settings: lowest severity · interval · feed URLs (mirror) · access of a gateway behind an external firewall</p>
+    <p>ServiceMonitor + PrometheusRule: off by default</p>
+    <p>One pod: 50m CPU · 256Mi · outbound for the two feeds</p>
   </div>
 </section>
 
@@ -1158,11 +1178,12 @@ code{font-size:.92em}
 <span class="b">kubescape_workload_exposure_info</span>{workload="litellm", access="<span class="s">public</span>"} 1</div>
   </div>
   <div class="s-notes">
-    <p>Three groups. Point at them, do not read them out.</p>
-    <p>One: the image series. Every CVE with package and fix, once per image digest. Ten WordPress sites on one image are one list.</p>
-    <p>Two: the relevant series. Thin on purpose: "this container loads this CVE". No severity, no fix. Join it with the first on digest and CVE.</p>
-    <p>Three: the context. KEV, EPSS and exposure, each with the label the others join on.</p>
-    <p>That is the whole trick: every question becomes a PromQL join.</p>
+    <p>Three groups. Point, do not read</p>
+    <p>1. Image series: every CVE with package + fix · once per image digest</p>
+    <p>10 WordPress sites on one image = one list</p>
+    <p>2. Relevant series: thin on purpose · "this container loads this CVE" · join on digest + CVE</p>
+    <p>3. Context: KEV, EPSS, exposure · each with its join label</p>
+    <p>The trick: every question = a PromQL join</p>
   </div>
 </section>
 
@@ -1178,11 +1199,11 @@ code{font-size:.92em}
     <p class="note build">About <b class="hl">7%</b> on our biggest cluster. It grows with <b>unique images</b>, not with replicas. Medium and up by default. Feeds only for CVEs on the cluster.</p>
   </div>
   <div class="s-notes">
-    <p>The question we got most when we proposed this. One series per CVE sounds like a cardinality bomb.</p>
-    <p>Prod, our biggest cluster: 18,100 series of kubescape_image_vulnerability out of about 243,000.</p>
-    <p>For scale: on lab the built-in exporter was 4,736 series for counts alone. Once dashboards and alerts ran on ours, we switched it off.</p>
-    <p>Why it stays small: on the slide.</p>
-    <p>Where it did hurt: Grafana. One join went over its limit of 100,000 SQL input cells. That join is a recording rule now.</p>
+    <p>Most asked: one series per CVE = cardinality bomb?</p>
+    <p>Prod: 18,100 of ~243,000 series</p>
+    <p>Lab: built-in exporter 4,736 for counts alone · switched off once ours ran</p>
+    <p>Why it stays small: on the slide</p>
+    <p>Did hurt: Grafana · one join over 100,000 SQL input cells · now a recording rule</p>
   </div>
 </section>
 
@@ -1199,11 +1220,11 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Backup, skipped in the show: for questions from anyone who wants to read these manifests themselves. Each one cost us time.</p>
-    <p>One: your first list looks empty and you think the scan is broken.</p>
-    <p>Two: descriptions, CVSS vectors and URLs for every match. Memory stays flat if you page and decode a handful of fields.</p>
-    <p>Three: EPSS and KEV are keyed on CVE, so the alias matters.</p>
-    <p>Four: this one broke an alert. Old and new pod serve the same series for a few minutes. The chart uses the Recreate strategy, and every query joins with "and on".</p>
+    <p>Backup, skipped in the show · for who reads the manifests themselves</p>
+    <p>1. First list looks empty: "the scan is broken"</p>
+    <p>2. Descriptions, CVSS vectors, URLs per match · page + decode a few fields = flat memory</p>
+    <p>3. EPSS and KEV are keyed on CVE · the alias matters</p>
+    <p>4. Broke an alert: old + new pod serve the same series for minutes · Recreate strategy · joins with "and on"</p>
   </div>
 </section>
 
@@ -1215,8 +1236,8 @@ code{font-size:.92em}
     <p class="sub">Alerts first. Dashboard second.</p>
   </div>
   <div class="s-notes">
-    <p>We have the data. Data is not a to-do list yet.</p>
-    <p>We decided on the alerts before drawing a single panel, so the dashboard can never disagree with Alertmanager.</p>
+    <p>Data is not a to-do list yet</p>
+    <p>Alerts decided before the first panel · dashboard never disagrees with Alertmanager</p>
   </div>
 </section>
 
@@ -1233,11 +1254,12 @@ code{font-size:.92em}
     <p class="note build">Only for packages a container <b>loads</b>. Only <b>reachable</b> makes it critical.</p>
   </div>
   <div class="s-notes">
-    <p>Per container, not per CVE: lab alone had 170 relevant critical CVEs.</p>
-    <p>Three levels. Critical is only for what the outside world can reach. Everything else is a weekly nudge, one message per alert type.</p>
-    <p>Our first version was too loud: a red banner for a KEV CVE in a Crossplane provider that nothing outside can talk to. Now only the exposed cases are critical.</p>
-    <p>An inhibit rule makes sure an exposed critical silences the warnings for that container.</p>
-    <p>And four more alerts watch the pipeline itself: a security dashboard that silently shows old data is worse than none.</p>
+    <p>Per container, not per CVE: lab alone had 170 relevant criticals</p>
+    <p>3 levels · critical only if reachable from outside</p>
+    <p>The rest: weekly nudge · one message per alert type</p>
+    <p>First version too loud: red banner for a KEV CVE in an unreachable Crossplane provider</p>
+    <p>Inhibit rule: exposed critical silences the warnings for that container</p>
+    <p>4 more alerts watch the pipeline · silently stale security data is worse than none</p>
   </div>
 </section>
 
@@ -1254,9 +1276,10 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>The same three boxes, as a funnel. Each press is one filter: used, exploited, reachable.</p>
-    <p>The last number is the one to act on. This is the first thing the dashboard shows.</p>
-    <p>Real numbers: our prod cluster, critical and high, 9 December. Half is never loaded; 98% of the rest has no known exploit.</p>
+    <p>Same 3 boxes as a funnel · each press one filter: used, exploited, reachable</p>
+    <p>Last number = act on it · first thing the dashboard shows</p>
+    <p>Real: prod · critical + high · 9 December</p>
+    <p>Half never loaded · 98% of the rest no known exploit</p>
   </div>
 </section>
 
@@ -1279,14 +1302,18 @@ code{font-size:.92em}
   <figure class="zoom build tall" style="--o:68.5%"><img src="../img/changes.png" alt="The Changes tab: what changed since yesterday and why"><figcaption>4 · Changes</figcaption></figure>
   <figure class="zoom build" style="--o:87%"><img src="../img/exposure.png" alt="The Exposure tab: exposed workloads and the risk behind each entry point"><figcaption>5 · Exposure</figcaption></figure>
   <div class="s-notes">
-    <p>Switch to Grafana. Five minutes at most. Overview first: the verdict reads the firing alerts, then the funnel, then To do today. Then click one CVE: where else is it loaded, and which version fixes it.</p>
-    <p>Live demo went fine: press ↓ to skip the screenshots.</p>
-    <p>No Grafana, or short on time: each press of → opens one tab as a screenshot, full screen. Test data, but the CVEs in it are real: IDs, packages, fixes and severities. The top one, CVE-2026-42208, is the LiteLLM SQL injection that is on the KEV list. Which workload has what, and what changed overnight, is staged.</p>
-    <p>1. Overview. Top to bottom: verdict, funnel, changed since yesterday, to do today. Here 9 CVEs, 7 loaded, 3 exploitable, 2 exposed.</p>
-    <p>2. Workloads. Per container: which CVEs it loads, in which package, and which version fixes it. The question the count dashboard left open.</p>
-    <p>3. CVEs. One row per CVE, exploited first, with the fix as installed → fixed, and where it is loaded. The list a team works through when it bumps a base image.</p>
-    <p>4. Changes. What changed since yesterday and why: a new image, a CVE that got on KEV, a fix that became available. It keeps "now loaded" apart from "new": a restarted pod loads more at startup, which once made 54 CVEs look new on lab.</p>
-    <p>5. Exposure. Every workload that can be reached from outside, how, and what it loads behind that entry point.</p>
+    <p>Grafana · 5 minutes at most</p>
+    <p>Overview: verdict (reads firing alerts) · funnel · To do today</p>
+    <p>Click one CVE: where else loaded · which version fixes it</p>
+    <p>Live went fine: ↓ skips the screenshots</p>
+    <p>No Grafana or no time: each → opens one tab</p>
+    <p>Test data, real CVEs (IDs, packages, fixes, severities) · who has what and what changed is staged</p>
+    <p>Top one: CVE-2026-42208 · LiteLLM SQL injection · on KEV</p>
+    <p>1. Overview: verdict, funnel, changed, to do · 9 CVEs → 7 loaded → 3 exploitable → 2 exposed</p>
+    <p>2. Workloads: per container which CVEs, package, fix · what the count dashboard left open</p>
+    <p>3. CVEs: one row per CVE, exploited first · installed → fixed · where loaded · the list for a base image bump</p>
+    <p>4. Changes: what changed and why (new image, on KEV, fix available) · "now loaded" ≠ "new": a restarted pod once made 54 CVEs look new on lab</p>
+    <p>5. Exposure: every reachable workload · how · what it loads behind it</p>
   </div>
 </section>
 
@@ -1310,10 +1337,11 @@ code{font-size:.92em}
     <p class="src">Illustration: the workload names are examples, not our scan results.</p>
   </div>
   <div class="s-notes">
-    <p>Back to that morning in October, and the two questions from the start. Both are now one query.</p>
-    <p>Press once: the first line answers the first question. Six workloads load the vulnerable PHP.</p>
-    <p>Press again: the second line joins that with exposure. Three are public. Those first, the other three follow in the normal rollout.</p>
-    <p>The names are examples.</p>
+    <p>Back to October: both questions are now one query</p>
+    <p>Press: line 1 · 6 workloads load the vulnerable PHP</p>
+    <p>Press: line 2 joins with exposure · 3 are public</p>
+    <p>Those first · the other 3 in the normal rollout</p>
+    <p>Names are examples</p>
   </div>
 </section>
 
@@ -1333,10 +1361,11 @@ code{font-size:.92em}
     <p class="build after" style="height:0;margin:0;overflow:hidden" aria-hidden="true"></p>
   </div>
   <div class="s-notes">
-    <p>Left is where we were in October. Read it, then press for the right-hand side.</p>
-    <p>What we wrote ourselves: a 1,500-line Go exporter and a script that generates the dashboard. An AI assistant did most of the typing. We decided what to build and read every diff.</p>
-    <p>The scanning is Kubescape, Grype and Syft. The context is two public feeds.</p>
-    <p>What it is not: a triage workflow with an audit trail, or ticket integration.</p>
+    <p>Left = October. Read it, then press for the right side</p>
+    <p>Written ourselves: 1,500-line Go exporter + script that generates the dashboard</p>
+    <p>AI assistant did most of the typing · we decided what to build and read every diff</p>
+    <p>Scanning: Kubescape, Grype, Syft · context: 2 public feeds</p>
+    <p>Not: triage workflow with audit trail · ticket integration</p>
   </div>
 </section>
 
@@ -1354,11 +1383,11 @@ code{font-size:.92em}
     <p class="note build">Hardened images give you fewer CVEs to start with. You still need to see what runs.</p>
   </div>
   <div class="s-notes">
-    <p>Nodes: Kubescape can scan a node's filesystem too, and the same exporter and dashboard can show it. The release we need, 1.43.0, is still an open pull request upstream.</p>
-    <p>Runtime detection: the node-agent can also alert on suspicious behaviour. That is the Falco column from the table.</p>
-    <p>Triage: Kubescape has VulnerabilityExceptionPolicy, a suppression you keep in Git. Only if that falls short: Dependency-Track or DefectDojo on top of this data, not instead of it.</p>
-    <p>Upstream: ideally nobody else has to write this exporter.</p>
-    <p>Press for the last line: hardened base images help, they shrink the list. They do not tell you what is loaded or reachable.</p>
+    <p>Nodes: Kubescape scans node filesystems too · same exporter + dashboard · needs 1.43.0, still an open PR upstream</p>
+    <p>Runtime detection: node-agent alerts on suspicious behaviour · the Falco column</p>
+    <p>Triage: VulnerabilityExceptionPolicy, kept in Git · only if that falls short: Dependency-Track or DefectDojo on top, not instead</p>
+    <p>Upstream: ideally nobody else writes this exporter</p>
+    <p>Press, last line: hardened base images shrink the list · do not tell what is loaded or reachable</p>
   </div>
 </section>
 
@@ -1374,8 +1403,10 @@ code{font-size:.92em}
     <a class="qr" href="https://github.com/warpnet/kubescape-findings-exporter"><img src="../img/qr-code.png" alt="QR code to the code on GitHub">The code<small>github.com/warpnet/kubescape-findings-exporter</small></a>
   </div>
   <div class="s-notes">
-    <p>Writing the glue used to be most of the work. This time most of the work was deciding which question we wanted answered. Every design decision followed from it.</p>
-    <p>Left QR: the long version with every query and rule. Right QR: the exporter, chart, dashboards and alerts. Apache 2.0.</p>
+    <p>Used to be: glue was most of the work</p>
+    <p>Now: deciding which question to answer · every design decision followed</p>
+    <p>Left QR: long version, every query and rule</p>
+    <p>Right QR: exporter, chart, dashboards, alerts · Apache 2.0</p>
     <p>Questions?</p>
   </div>
 </section>

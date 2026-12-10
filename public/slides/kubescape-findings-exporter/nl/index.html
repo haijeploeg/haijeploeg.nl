@@ -643,8 +643,10 @@ code{font-size:.92em}
   <p class="byline"><b>Haije Ploeg</b> · Warpnet<br>Cloud Native Groningen · 10 december 2026</p>
   <p class="switch"><a class="lang" href="../en/index.html">English</a><button type="button" class="theme" title="Thema wisselen (T)">Licht / donker</button></p>
   <div class="s-notes">
-    <p>Laat de stippen één keer lopen terwijl iedereen gaat zitten: 532 CVE's, 253 geladen, 5 misbruikbaar, 2 bereikbaar. Echte cijfers van ons prod-cluster.</p>
-    <p>Eén zin: deze talk gaat over hoe we van het eerste getal bij het laatste kwamen.</p>
+    <p>Laat de stippen lopen terwijl iedereen gaat zitten</p>
+    <p>532 CVE's → 253 geladen → 5 misbruikbaar → 2 bereikbaar</p>
+    <p>Echte cijfers, prod-cluster</p>
+    <p>Deze talk: van het eerste getal naar het laatste</p>
   </div>
 </section>
 
@@ -688,9 +690,10 @@ code{font-size:.92em}
     </svg>
   </div>
   <div class="s-notes">
-    <p>Houd het onder een minuut. Platform engineer bij Warpnet sinds 2019, en een van de organisatoren van deze meetup.</p>
-    <p>De graaf: Warpnet is de main-branch. De zijtak zijn de opdrachten die ik van daaruit doe: KPN, DUO en nu DICTU.</p>
-    <p>Dit verhaal gaat over het eigen platform van Warpnet: drie Kubernetes-clusters bij Exoscale, met de namen tool, lab en prod.</p>
+    <p>Onder een minuut</p>
+    <p>Platform engineer bij Warpnet sinds 2019 · mede-organisator van deze meetup</p>
+    <p>Graaf: Warpnet = main-branch · zijtak = opdrachten: KPN, DUO, nu DICTU</p>
+    <p>Verhaal = eigen platform van Warpnet: 3 clusters bij Exoscale (tool, lab, prod)</p>
   </div>
 </section>
 
@@ -711,11 +714,13 @@ code{font-size:.92em}
     <p class="src">php2shell.com · NCSC-2026-0443 · docs.gitlab.com · docs.litellm.ai · security-tracker.debian.org</p>
   </div>
   <div class="s-notes">
-    <p>Hier begint de talk. 21 oktober: PHP2Shell, remote code execution in PHP zelf, zonder inlog. Overheidssites gingen offline, het NCSC haalde zijn eigen site uit de lucht.</p>
-    <p>Op dezelfde dag: GitLab met een CVSS 10, en een LiteLLM-release met een credential stealer erin. Alle drie draaien bij ons.</p>
-    <p>En twee dagen later drie criticals in de kernel, in de mlx5e-netwerkdriver.</p>
-    <p>Als iemand vraagt wat die week nog meer bracht: HPE ArubaOS en de Kubernetes-configuratiedienst van Azure met een 10.0, Drupal Webform.</p>
-    <p>De kaarten vallen vanzelf binnen. Zo voelde die week.</p>
+    <p>21 okt: PHP2Shell · RCE in PHP zelf, zonder inlog</p>
+    <p>Overheidssites offline · NCSC haalde eigen site uit de lucht</p>
+    <p>Zelfde dag: GitLab CVSS 10 · LiteLLM-release met credential stealer</p>
+    <p>Alle drie draaien bij ons</p>
+    <p>Twee dagen later: 3 kernel-criticals (mlx5e-driver)</p>
+    <p>Als iemand het vraagt: HPE ArubaOS · Kubernetes-configuratiedienst van Azure (10.0) · Drupal Webform</p>
+    <p>Kaarten vallen vanzelf binnen</p>
   </div>
 </section>
 
@@ -731,9 +736,10 @@ code{font-size:.92em}
     <p class="note build">Het eerlijke antwoord: dat wisten we niet meteen.</p>
   </div>
   <div class="s-notes">
-    <p>Vraag eerst de zaal: wie kan deze twee binnen vijf minuten beantwoorden voor zijn eigen clusters?</p>
-    <p>Wij niet. De grep in de hoek vindt pods met php in de naam. Elk image waar PHP alleen ín zit, mis je.</p>
-    <p>En "bereikbaar" zit verspreid over routes, ingresses en load balancers.</p>
+    <p>Vraag de zaal: wie beantwoordt deze twee binnen 5 minuten?</p>
+    <p>Wij niet</p>
+    <p>grep vindt pods met php in de naam · mist PHP ín een image</p>
+    <p>"Bereikbaar": verspreid over routes, ingresses, load balancers</p>
   </div>
 </section>
 
@@ -758,9 +764,10 @@ code{font-size:.92em}
     <p class="note build found">Gevonden: <b>nextcloud</b>. Niets in de naam zegt PHP, of wie er <b>bij</b> kan.</p>
   </div>
   <div class="s-notes">
-    <p>Dus gingen we met de hand zoeken, workload voor workload. We wisten ongeveer wat er draaide. Niet wat er in elk image zat, en niet wat openstond voor de wereld.</p>
-    <p>Klik: de zaklamp blijft op één staan. Nextcloud is een PHP-applicatie, en de naam vertelt je dat niet.</p>
-    <p>Elke nieuwe CVE die week betekende dezelfde zoektocht opnieuw. Dat was de aanleiding om dit goed te regelen.</p>
+    <p>Met de hand gezocht, workload voor workload</p>
+    <p>Wisten wat er draaide · niet wat erin zat · niet wat openstond</p>
+    <p>Klik: zaklamp stopt · Nextcloud = PHP, de naam zegt het niet</p>
+    <p>Elke nieuwe CVE: dezelfde zoektocht. Dat was de aanleiding</p>
   </div>
 </section>
 
@@ -777,10 +784,11 @@ code{font-size:.92em}
     <p class="src late">velero: Grype, op ons cluster · wordpress: publieke Trivy-scan, <a href="https://baseimage.io/docker-security-scanner/report/wordpress/7-php8.3-apache">baseimage.io</a>, 10 december 2026</p>
   </div>
   <div class="s-notes">
-    <p>De logische eerste stap: alles scannen. Elke scanner geeft je een lijst, en die lijst klopt.</p>
-    <p>Twee images. Velero, van ons eigen cluster: 222 matches. 102 daarvan zijn dezelfde CVE's in de Go-standaardbibliotheek, opnieuw gemeld voor elke binary in het image.</p>
-    <p>Klik: het officiële WordPress-image, het soort image waar PHP2Shell over ging. Een publieke scan telt 2.105 CVE's, 4 critical en 238 high. Die scan is van deze week, niet van oktober, en van een andere scanner dan de onze, dus vergelijk de twee getallen niet met elkaar.</p>
-    <p>Vermenigvuldig dat met elk image op drie clusters. Daar werkt niemand zich doorheen.</p>
+    <p>Logische stap: alles scannen · de lijst klopt</p>
+    <p>Velero (van ons): 222 matches · 102 = dezelfde Go-stdlib-CVE's, één keer per binary</p>
+    <p>Klik: officiële WordPress-image · 2.105 CVE's · 4 critical · 238 high</p>
+    <p>Kanttekening: publieke scan, deze week, andere scanner. Vergelijk de twee niet</p>
+    <p>× elk image × 3 clusters: daar werkt niemand zich doorheen</p>
   </div>
 </section>
 
@@ -797,10 +805,12 @@ code{font-size:.92em}
     <p class="note build">Zonder tooling is dit <b>handwerk</b>: voor elke match, in elk image, elke keer.</p>
   </div>
   <div class="s-notes">
-    <p>De lijst klopt. Hij vertelt alleen niet de drie dingen die we moeten weten voordat een match werk wordt.</p>
-    <p>Eén: draait de kwetsbare code ooit. Twee: wordt hij misbruikt. Drie: kan iemand bij de workload.</p>
-    <p>Elk van de drie kun je met de hand beantwoorden. Dat deden we die week in oktober, en dat schaalt niet.</p>
-    <p>Deze drie zijn de checklist op de volgende slide.</p>
+    <p>Lijst klopt · vertelt 3 dingen niet</p>
+    <p>1. Draait de code ooit?</p>
+    <p>2. Wordt hij misbruikt?</p>
+    <p>3. Kan iemand bij de workload?</p>
+    <p>Met de hand kan het (oktober) · schaalt niet</p>
+    <p>Volgende slide: deze drie als checklist</p>
   </div>
 </section>
 
@@ -816,9 +826,10 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Neem hier even de tijd. Dit is de vraag waar de hele talk aan hangt, en hij is kleiner dan "wat is kwetsbaar".</p>
-    <p>Om hem te beantwoorden hebben we per CVE drie dingen nodig. Wordt de kwetsbare code gebruikt? Wordt de CVE in het wild misbruikt? Kan iemand bij de workload?</p>
-    <p>Deze lijst komt terug. We vinken de vakjes één voor één af.</p>
+    <p>Neem de tijd. De vraag van de hele talk</p>
+    <p>Kleiner dan "wat is kwetsbaar"</p>
+    <p>Per CVE: gebruikt? · misbruikt? · bereikbaar?</p>
+    <p>Lijst komt terug · we vinken één voor één af</p>
   </div>
 </section>
 
@@ -838,12 +849,13 @@ code{font-size:.92em}
     <p class="note build pick-on">Alleen Kubescape gebruikt wat een container <b>echt opent</b> om <b>de CVE-lijst korter te maken</b>.</p>
   </div>
   <div class="s-notes">
-    <p>Eerste vakje: gebruikt. Wie kan ons dat vertellen? De hele tabel staat er, met alle bolletjes nog leeg. Noem eerst de tools.</p>
-    <p>Image scanners horen in CI: laat de build falen op een critical met een fix. Ze zien het image nooit draaien.</p>
-    <p>Runtime-tools zien alles, maar beantwoorden een andere vraag: worden we nu aangevallen?</p>
-    <p>NeuVector heeft beide helften, maar voor zover wij konden vinden komen ze niet samen, en het is een heel platform naast Cilium en Kyverno.</p>
-    <p>Eén klik: de bolletjes kleuren in, kolom voor kolom.</p>
-    <p>Nog een klik: Kubescape. CNCF incubating.</p>
+    <p>Vakje 1: gebruikt. Wie kan ons dat vertellen?</p>
+    <p>Bolletjes nog leeg: noem eerst de tools</p>
+    <p>Image scanners: horen in CI · zien het image nooit draaien</p>
+    <p>Runtime-tools: zien alles · andere vraag (worden we nu aangevallen?)</p>
+    <p>NeuVector: beide helften, komen niet samen (voor zover wij vonden) · heel platform naast Cilium en Kyverno</p>
+    <p>Klik: bolletjes kleuren in</p>
+    <p>Klik: Kubescape · CNCF incubating</p>
   </div>
 </section>
 
@@ -861,11 +873,11 @@ code{font-size:.92em}
     <p class="note filter build">eBPF legt elk bestand vast dat een container opent. Kubescape houdt de CVE's in die packages over, en noemt ze <b class="hl">relevant</b>.</p>
   </div>
   <div class="s-notes">
-    <p>Dit maakt Kubescape anders, dus één slide over hoe het werkt. Kubescape noemt het relevancy.</p>
-    <p>Dit is elk package in één image. De meeste scanners melden CVE's voor allemaal.</p>
-    <p>Klik: de node-agent van Kubescape legt met eBPF vast welke bestanden de container echt opent. Alleen die packages blijven over.</p>
-    <p>Voor zover wij konden vinden de enige open source tool die dit doet. Commerciële platforms verkopen het als hoofdfeature.</p>
-    <p>De packages hier zijn een illustratie, geen echte scan.</p>
+    <p>Wat Kubescape anders maakt: relevancy</p>
+    <p>Alle packages in één image · de meeste scanners melden ze allemaal</p>
+    <p>Klik: node-agent + eBPF ziet welke bestanden de container echt opent · alleen die blijven</p>
+    <p>Enige open source tool die dit doet (voor zover wij vonden) · commercieel een hoofdfeature</p>
+    <p>Packages zijn een illustratie, geen echte scan</p>
   </div>
 </section>
 
@@ -893,10 +905,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>De Helm-values van de Kubescape-operator. Vier capabilities en twee afwijkingen van de defaults.</p>
-    <p>Cleanup: resultaten van images die niet meer draaien worden elk uur opgeruimd in plaats van elke zes uur.</p>
-    <p>Partial relevancy: de node-agent heeft alleen een compleet profiel als hij de container heeft zien starten. Na elke upgrade van de node-agent zouden alle draaiende pods hun relevancy kwijt zijn. De prijs: wat een container opende voordat de agent meekeek, ontbreekt.</p>
-    <p>Niet op de slide: de node-agent leert maximaal 24 uur. Dat is de default, die hebben we zo gelaten, zodat dagelijkse jobs ook gezien worden.</p>
+    <p>Helm-values van de operator: 4 capabilities · 2 afwijkingen van de defaults</p>
+    <p>Cleanup: elk uur in plaats van elke 6 uur</p>
+    <p>Partial relevancy: compleet profiel alleen als de agent de start zag</p>
+    <p>Zonder: na elke node-agent-upgrade zijn alle draaiende pods hun relevancy kwijt</p>
+    <p>Prijs: wat geopend is voordat de agent meekeek, ontbreekt</p>
+    <p>Niet op de slide: leert maximaal 24 uur (default, zo gelaten) · dagelijkse jobs worden gezien</p>
   </div>
 </section>
 
@@ -913,8 +927,8 @@ code{font-size:.92em}
     <p class="sub">Eerst: wat geeft Kubescape ons om mee te werken?</p>
   </div>
   <div class="s-notes">
-    <p>Eerste vakje afgevinkt. Kubescape weet wat er gebruikt wordt.</p>
-    <p>Vóór de andere twee: hoe krijgen we die kennis uit Kubescape en voor de neus van een engineer?</p>
+    <p>Vakje 1 afgevinkt: Kubescape weet wat gebruikt wordt</p>
+    <p>Eerst: hoe komt dat bij een engineer?</p>
   </div>
 </section>
 
@@ -941,11 +955,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Links: de node-agent legt vast wat elke container opent, en Syft bouwt een SBOM per image.</p>
-    <p>Midden: kubevuln matcht de SBOM tegen de Grype-database en filtert daarna op het profiel.</p>
-    <p>Rechts: drie objecten in Kubescape's eigen storage. Een manifest per image met elke CVE, een gefilterd manifest per workload met alleen geladen packages, en een summary met aantallen. Je kunt ze met kubectl lezen.</p>
-    <p>Een dagelijkse CronJob scant opnieuw tegen de nieuwste database, dus de CVE van gisteren verschijnt zonder nieuw image.</p>
-    <p>Rechtsonder: de eigen Prometheus-exporter van Kubescape leest alleen de summary.</p>
+    <p>Links: node-agent legt vast wat geopend wordt · Syft bouwt een SBOM per image</p>
+    <p>Midden: kubevuln matcht SBOM tegen de Grype-database · filtert op het profiel</p>
+    <p>Rechts, 3 objecten: manifest per image (alle CVE's) · gefilterd per workload (alleen geladen) · summary (aantallen)</p>
+    <p>Leesbaar met kubectl</p>
+    <p>Dagelijkse CronJob scant opnieuw: nieuwe CVE verschijnt zonder nieuw image</p>
+    <p>Rechtsonder: ingebouwde exporter leest alleen de summary</p>
   </div>
 </section>
 
@@ -959,10 +974,10 @@ code{font-size:.92em}
     <div class="window"><img src="../img/builtin-exporter.png" alt="Een dashboard op de ingebouwde exporter van Kubescape: aantallen relevante en alle critical en high CVE's, en een tabel met aantallen per workload-container"></div>
   </div>
   <div class="s-notes">
-    <p>De bovenste regel is één metric uit Kubescape's eigen exporter: een gauge per severity, per workload-container. Op lab waren dat 4.736 series.</p>
-    <p>Daaronder het dashboard dat we in een middag op die gauges bouwden. Elke cel in die tabel is zo'n regel.</p>
-    <p>Het werkt. alloy laadt twee relevante criticals. Alert op "groter dan nul" en je hoort het.</p>
-    <p>Het dashboardplaatje is voor deze slide nagebouwd en de getallen erin zijn verzonnen. Alleen alloy met zijn twee relevante criticals draagt het verhaal.</p>
+    <p>Bovenste regel: één gauge per severity per workload-container · lab: 4.736 series</p>
+    <p>Dashboard in een middag gebouwd · elke cel = zo'n regel</p>
+    <p>Het werkt: alloy laadt 2 relevante criticals · alert op &gt; 0</p>
+    <p>Plaatje is nagebouwd, getallen verzonnen · alleen de 2 van alloy dragen het verhaal</p>
   </div>
 </section>
 
@@ -982,10 +997,11 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Dan gaat de alert af, en de eerste vraag is: welke twee? Het dashboard weet het niet. De alert ook niet.</p>
-    <p>Geen van de vervolgvragen zit in de metrics. Een aantal dat van 3 naar 3 gaat kan één gefixte en één nieuwe CVE verbergen.</p>
-    <p>Dus eindig je in kubectl get -o yaml. Prima voor één nieuwsgierige engineer, niemand doet het dagelijks.</p>
-    <p>En de PHP2Shell-vragen? Uit een aantal zijn die helemaal niet te beantwoorden.</p>
+    <p>Alert gaat af: welke twee? Dashboard en alert weten het niet</p>
+    <p>Vervolgvragen zitten niet in de metrics</p>
+    <p>3 → 3 kan één gefixte + één nieuwe verbergen</p>
+    <p>Je eindigt in kubectl get -o yaml · niemand doet dat dagelijks</p>
+    <p>PHP2Shell-vragen: onmogelijk uit een aantal</p>
   </div>
 </section>
 
@@ -1020,9 +1036,10 @@ code{font-size:.92em}
     <p class="note build">De data is er. Kubescape <b>exporteert het alleen niet</b>.</p>
   </div>
   <div class="s-notes">
-    <p>Het goede nieuws. De summary wordt geteld uit het VulnerabilityManifest, en in dat object staat alles.</p>
-    <p>Loop de YAML door: welke workload, welke CVE, welk package, welke versie het fixt. "filtered" betekent: alleen geladen packages.</p>
-    <p>Bijna elke vraag van de vorige slide wordt hier dus beantwoord. Het komt alleen nooit in Prometheus.</p>
+    <p>Goed nieuws: de summary wordt geteld uit het VulnerabilityManifest</p>
+    <p>Loop de YAML door: workload · CVE · package · fixversie</p>
+    <p>"filtered" = alleen geladen packages</p>
+    <p>Bijna elke vraag wordt hier beantwoord · het komt nooit in Prometheus</p>
   </div>
 </section>
 
@@ -1050,10 +1067,11 @@ code{font-size:.92em}
     <p class="src late">Bronnen: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov/known-exploited-vulnerabilities-catalog</a> · <a href="https://www.first.org/epss/">first.org/epss</a></p>
   </div>
   <div class="s-notes">
-    <p>Nog twee vakjes, en geen van beide zit in Kubescape. Ver weg zijn ze ook niet.</p>
-    <p>Misbruikt: CISA publiceert KEV als JSON, FIRST publiceert EPSS als dagelijkse CSV. KEV is "gebeurt nu", EPSS is "hoe waarschijnlijk binnenkort".</p>
-    <p>Bereikbaar: volg Gateway API-routes, Ingresses en LoadBalancer-Services via de EndpointSlices naar de pods. Public als de load balancer geen source ranges heeft, restricted als hij die wel heeft, unknown voor de rest.</p>
-    <p>Een firewall buiten het cluster ziet het niet. Met een annotatie op de Gateway of Service corrigeer je dat.</p>
+    <p>Nog 2 vakjes · geen van beide in Kubescape · geen van beide ver weg</p>
+    <p>Misbruikt: KEV (CISA, JSON) = gebeurt nu · EPSS (FIRST, dagelijkse CSV) = hoe waarschijnlijk binnenkort</p>
+    <p>Bereikbaar: Gateway API-routes, Ingresses, LoadBalancer-Services → EndpointSlices → pods</p>
+    <p>public = geen source ranges · restricted = wel · unknown = de rest</p>
+    <p>Firewall buiten het cluster is onzichtbaar · annotatie op Gateway of Service corrigeert dat</p>
   </div>
 </section>
 
@@ -1070,9 +1088,9 @@ code{font-size:.92em}
     <p class="sub">Nu samenbrengen, in de tools waar we al naar kijken.</p>
   </div>
   <div class="s-notes">
-    <p>We weten waar elk antwoord staat. Ze staan op drie verschillende plekken.</p>
-    <p>We hebben naar Dependency-Track en de Headlamp-plugin van Kubescape gekeken. De ene is een tweede CVE-engine zonder relevancy, de andere een UI per cluster.</p>
-    <p>Prometheus, Grafana en Alertmanager kijken al naar alle drie de clusters. Dus: daar moet het heen.</p>
+    <p>Elk antwoord bekend · op 3 plekken</p>
+    <p>Bekeken: Dependency-Track (tweede CVE-engine, geen relevancy) · Headlamp-plugin (UI per cluster)</p>
+    <p>Prometheus, Grafana, Alertmanager kijken al naar alle 3 de clusters: daar moet het heen</p>
   </div>
 </section>
 
@@ -1100,11 +1118,12 @@ code{font-size:.92em}
     <p class="note">Ongeveer <b>1.500 regels Go</b>. Eén pod per cluster. Open source.</p>
   </div>
   <div class="s-notes">
-    <p>Eén Go-binary per cluster, die één ding doet in een loop.</p>
-    <p>Elke vijf minuten haalt hij de manifests, de clusterobjecten en de summaries op, bouwt de complete set series en wisselt die in één keer om. Alleen als elke lijst gelukt is.</p>
-    <p>Een scrape ziet dus nooit een halve lijst. Mislukt een lijst, dan blijft de oude snapshot staan en stopt een timestamp-metric met bewegen. Daar alerten we op.</p>
-    <p>De feeds worden één keer per dag gedownload, en alleen gepubliceerd voor CVE's die op het cluster voorkomen.</p>
-    <p>Alles rechts van de exporter draaide al.</p>
+    <p>Eén Go-binary per cluster · één loop</p>
+    <p>Elke 5 min: manifests, clusterobjecten, summaries ophalen · complete set bouwen · in één keer omwisselen</p>
+    <p>Alleen als elke lijst gelukt is · een scrape ziet nooit een halve lijst</p>
+    <p>Lijst mislukt: oude snapshot blijft · timestamp-metric stopt · daar alerten we op</p>
+    <p>Feeds: één keer per dag · alleen voor CVE's op het cluster</p>
+    <p>Alles rechts van de exporter draaide al</p>
   </div>
 </section>
 
@@ -1132,11 +1151,12 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Installeren is één Helm-chart, in de namespace van de Kubescape-operator.</p>
-    <p>Wat hij mag: get en list, verder niets. Een Role voor de manifests in die namespace, een ClusterRole voor pods, Services, ReplicaSets, routes, Ingresses en EndpointSlices. Geen Secrets, geen schrijfrechten.</p>
-    <p>Wat je kunt instellen: de laagste severity die hij exporteert, het interval, de feed-URL's als je cluster een mirror nodig heeft, en de access van een gateway die achter een firewall buiten het cluster staat.</p>
-    <p>ServiceMonitor en PrometheusRule staan standaard uit. Zet ze aan als je de Prometheus-operator draait.</p>
-    <p>Eén pod: hij vraagt 50m CPU en 256Mi, en heeft uitgaand verkeer nodig voor de twee feeds.</p>
+    <p>Eén Helm-chart · in de namespace van de Kubescape-operator</p>
+    <p>Rechten: alleen get + list · geen Secrets · geen schrijfrechten</p>
+    <p>Role: manifests · ClusterRole: pods, Services, ReplicaSets, routes, Ingresses, EndpointSlices</p>
+    <p>Instellen: laagste severity · interval · feed-URL's (mirror) · access van een gateway achter een externe firewall</p>
+    <p>ServiceMonitor + PrometheusRule: standaard uit</p>
+    <p>Eén pod: 50m CPU · 256Mi · uitgaand verkeer voor de twee feeds</p>
   </div>
 </section>
 
@@ -1158,11 +1178,12 @@ code{font-size:.92em}
 <span class="b">kubescape_workload_exposure_info</span>{workload="litellm", access="<span class="s">public</span>"} 1</div>
   </div>
   <div class="s-notes">
-    <p>Drie groepen. Wijs ze aan, lees ze niet voor.</p>
-    <p>Eén: de image-series. Elke CVE met package en fix, één keer per image-digest. Tien WordPress-sites op één image zijn één lijst.</p>
-    <p>Twee: de relevant-series. Bewust dun: "deze container laadt deze CVE". Geen severity, geen fix. Je joint hem met de eerste op digest en CVE.</p>
-    <p>Drie: de context. KEV, EPSS en exposure, elk met het label waarop de andere joinen.</p>
-    <p>Dat is de hele truc: elke vraag wordt een PromQL-join.</p>
+    <p>Drie groepen. Aanwijzen, niet voorlezen</p>
+    <p>1. Image-series: elke CVE met package + fix · één keer per image-digest</p>
+    <p>10 WordPress-sites op één image = één lijst</p>
+    <p>2. Relevant-series: bewust dun · "deze container laadt deze CVE" · join op digest + CVE</p>
+    <p>3. Context: KEV, EPSS, exposure · elk met zijn join-label</p>
+    <p>De truc: elke vraag = een PromQL-join</p>
   </div>
 </section>
 
@@ -1178,11 +1199,11 @@ code{font-size:.92em}
     <p class="note build">Ongeveer <b class="hl">7%</b> op ons grootste cluster. Het groeit met <b>unieke images</b>, niet met replica's. Standaard medium en hoger. Feeds alleen voor CVE's op het cluster.</p>
   </div>
   <div class="s-notes">
-    <p>De vraag die we het vaakst kregen toen we dit voorstelden. Eén serie per CVE klinkt als een cardinaliteitsbom.</p>
-    <p>Prod, ons grootste cluster: 18.100 series van kubescape_image_vulnerability op ongeveer 243.000.</p>
-    <p>Ter vergelijking: op lab was de ingebouwde exporter 4.736 series voor alleen aantallen. Toen de dashboards en alerts op de onze draaiden, hebben we die uitgezet.</p>
-    <p>Waarom het klein blijft: staat op de slide.</p>
-    <p>Waar het wel pijn deed: Grafana. Eén join ging over de limiet van 100.000 SQL-inputcellen. Die join is nu een recording rule.</p>
+    <p>Meest gestelde vraag: één serie per CVE = cardinaliteitsbom?</p>
+    <p>Prod: 18.100 van ~243.000 series</p>
+    <p>Lab: ingebouwde exporter 4.736 voor alleen aantallen · uitgezet toen de onze draaide</p>
+    <p>Waarom het klein blijft: staat op de slide</p>
+    <p>Deed wel pijn: Grafana · één join over 100.000 SQL-inputcellen · nu een recording rule</p>
   </div>
 </section>
 
@@ -1199,11 +1220,11 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Voor wie deze manifests zelf wil lezen. Elk van deze heeft ons tijd gekost.</p>
-    <p>Eén: je eerste lijst lijkt leeg en je denkt dat de scan stuk is.</p>
-    <p>Twee: beschrijvingen, CVSS-vectoren en URL's voor elke match. Het geheugen blijft vlak als je pagineert en maar een handvol velden decodeert.</p>
-    <p>Drie: EPSS en KEV hebben de CVE als sleutel, dus de alias doet ertoe.</p>
-    <p>Vier: deze brak een alert. De oude en de nieuwe pod leveren een paar minuten dezelfde series. De chart gebruikt de Recreate-strategie, en elke query joint met "and on".</p>
+    <p>Backup, overgeslagen in de show · voor wie de manifests zelf wil lezen</p>
+    <p>1. Eerste lijst lijkt leeg: "de scan is stuk"</p>
+    <p>2. Beschrijvingen, CVSS-vectoren, URL's per match · pagineren + paar velden decoderen = vlak geheugen</p>
+    <p>3. EPSS en KEV hebben de CVE als sleutel · de alias doet ertoe</p>
+    <p>4. Brak een alert: oude + nieuwe pod leveren minutenlang dezelfde series · Recreate-strategie · joins met "and on"</p>
   </div>
 </section>
 
@@ -1215,8 +1236,8 @@ code{font-size:.92em}
     <p class="sub">Eerst de alerts. Dan het dashboard.</p>
   </div>
   <div class="s-notes">
-    <p>We hebben de data. Data is nog geen to-do-lijst.</p>
-    <p>We hebben de alerts bepaald voordat we één paneel tekenden, zodat het dashboard Alertmanager nooit kan tegenspreken.</p>
+    <p>Data is nog geen to-do-lijst</p>
+    <p>Alerts bepaald vóór het eerste paneel · dashboard spreekt Alertmanager nooit tegen</p>
   </div>
 </section>
 
@@ -1233,11 +1254,12 @@ code{font-size:.92em}
     <p class="note build">Alleen voor packages die een container <b>laadt</b>. Alleen <b>bereikbaar</b> maakt het critical.</p>
   </div>
   <div class="s-notes">
-    <p>Per container, niet per CVE: lab alleen al had 170 relevante critical CVE's.</p>
-    <p>Drie niveaus. Critical is alleen voor wat de buitenwereld kan bereiken. De rest is een wekelijks duwtje, één bericht per alerttype.</p>
-    <p>Onze eerste versie was te luid: een rode banner voor een KEV-CVE in een Crossplane-provider waar van buiten niets bij kan. Nu zijn alleen de bereikbare gevallen critical.</p>
-    <p>Een inhibit rule zorgt dat een bereikbare critical de warnings voor die container onderdrukt.</p>
-    <p>En vier extra alerts bewaken de pipeline zelf: een securitydashboard dat stilletjes oude data toont is erger dan geen dashboard.</p>
+    <p>Per container, niet per CVE: lab alleen al 170 relevante criticals</p>
+    <p>3 niveaus · critical alleen als het van buiten bereikbaar is</p>
+    <p>De rest: wekelijks duwtje · één bericht per alerttype</p>
+    <p>Eerste versie te luid: rode banner voor een KEV-CVE in een onbereikbare Crossplane-provider</p>
+    <p>Inhibit rule: bereikbare critical onderdrukt de warnings van die container</p>
+    <p>4 extra alerts bewaken de pipeline · stilletjes oude securitydata is erger dan geen</p>
   </div>
 </section>
 
@@ -1254,9 +1276,10 @@ code{font-size:.92em}
     </div>
   </div>
   <div class="s-notes">
-    <p>Dezelfde drie vakjes, als trechter. Elke klik is één filter: gebruikt, misbruikt, bereikbaar.</p>
-    <p>Het laatste getal is waar je iets mee doet. Dit is het eerste wat het dashboard laat zien.</p>
-    <p>Echte cijfers: ons prod-cluster, critical en high, 9 december. De helft wordt nooit geladen; van de rest heeft 98% geen bekende exploit.</p>
+    <p>Dezelfde 3 vakjes als trechter · elke klik één filter: gebruikt, misbruikt, bereikbaar</p>
+    <p>Laatste getal = daar doe je iets mee · het eerste wat het dashboard toont</p>
+    <p>Echt: prod · critical + high · 9 december</p>
+    <p>De helft nooit geladen · 98% van de rest geen bekende exploit</p>
   </div>
 </section>
 
@@ -1279,14 +1302,18 @@ code{font-size:.92em}
   <figure class="zoom build tall" style="--o:68.5%"><img src="../img/changes.png" alt="Het tabblad Changes: wat er sinds gisteren veranderde en waarom"><figcaption>4 · Changes</figcaption></figure>
   <figure class="zoom build" style="--o:87%"><img src="../img/exposure.png" alt="Het tabblad Exposure: bereikbare workloads en het risico achter elk entry point"><figcaption>5 · Exposure</figcaption></figure>
   <div class="s-notes">
-    <p>Naar Grafana. Maximaal vijf minuten. Eerst Overview: het oordeel leest de actieve alerts, dan de trechter, dan To do today. Klik daarna op één CVE: waar is hij nog meer geladen, en welke versie fixt hem.</p>
-    <p>Ging de live demo goed: druk op ↓ om de screenshots over te slaan.</p>
-    <p>Geen Grafana, of weinig tijd: elke druk op → opent één tabblad als screenshot, schermvullend. Testdata, maar de CVE's erin zijn echt: ID's, pakketten, fixes en severity's. De bovenste, CVE-2026-42208, is de SQL-injectie in LiteLLM die op de KEV-lijst staat. Welke workload wat heeft, en wat er vannacht veranderde, is in scène gezet.</p>
-    <p>1. Overview. Van boven naar beneden: oordeel, trechter, veranderd sinds gisteren, vandaag te doen. Hier 9 CVE's, 7 geladen, 3 misbruikbaar, 2 bereikbaar.</p>
-    <p>2. Workloads. Per container: welke CVE's hij laadt, in welk package, en welke versie het fixt. De vraag die het tel-dashboard open liet.</p>
-    <p>3. CVEs. Eén rij per CVE, misbruikte eerst, met de fix als geïnstalleerd → gefixt, en waar hij geladen is. De lijst die een team afwerkt als het een base image bumpt.</p>
-    <p>4. Changes. Wat er sinds gisteren veranderde en waarom: een nieuw image, een CVE die op KEV kwam, een fix die beschikbaar kwam. "Nu geladen" staat los van "nieuw": een herstarte pod laadt meer bij het opstarten, waardoor op lab ooit 54 CVE's nieuw leken.</p>
-    <p>5. Exposure. Elke workload die van buiten bereikbaar is, hoe, en wat hij laadt achter dat entry point.</p>
+    <p>Grafana · maximaal 5 minuten</p>
+    <p>Overview: oordeel (leest de actieve alerts) · trechter · To do today</p>
+    <p>Klik op één CVE: waar nog meer geladen · welke versie fixt hem</p>
+    <p>Live ging goed: ↓ slaat de screenshots over</p>
+    <p>Geen Grafana of geen tijd: elke → opent één tabblad</p>
+    <p>Testdata, echte CVE's (ID's, packages, fixes, severity's) · wie wat heeft en wat veranderde is in scène gezet</p>
+    <p>Bovenste: CVE-2026-42208 · SQL-injectie in LiteLLM · op KEV</p>
+    <p>1. Overview: oordeel, trechter, veranderd, te doen · 9 CVE's → 7 geladen → 3 misbruikbaar → 2 bereikbaar</p>
+    <p>2. Workloads: per container welke CVE's, package, fix · wat het tel-dashboard open liet</p>
+    <p>3. CVEs: één rij per CVE, misbruikte eerst · geïnstalleerd → gefixt · waar geladen · de lijst voor een base-image-bump</p>
+    <p>4. Changes: wat veranderde en waarom (nieuw image, op KEV, fix beschikbaar) · "nu geladen" ≠ "nieuw": een herstarte pod liet op lab ooit 54 CVE's nieuw lijken</p>
+    <p>5. Exposure: elke bereikbare workload · hoe · wat hij erachter laadt</p>
   </div>
 </section>
 
@@ -1310,10 +1337,11 @@ code{font-size:.92em}
     <p class="src">Illustratie: de workloadnamen zijn voorbeelden, niet onze scanresultaten.</p>
   </div>
   <div class="s-notes">
-    <p>Terug naar die ochtend in oktober, en de twee vragen van het begin. Beide zijn nu één query.</p>
-    <p>Eén klik: de eerste regel beantwoordt de eerste vraag. Zes workloads laden de kwetsbare PHP.</p>
-    <p>Nog een klik: de tweede regel joint dat met exposure. Drie zijn public. Die eerst, de andere drie gaan mee in de gewone uitrol.</p>
-    <p>De namen zijn voorbeelden.</p>
+    <p>Terug naar oktober: beide vragen zijn nu één query</p>
+    <p>Klik: regel 1 · 6 workloads laden de kwetsbare PHP</p>
+    <p>Klik: regel 2 joint met exposure · 3 zijn public</p>
+    <p>Die eerst · de andere 3 in de gewone uitrol</p>
+    <p>Namen zijn voorbeelden</p>
   </div>
 </section>
 
@@ -1333,10 +1361,11 @@ code{font-size:.92em}
     <p class="build after" style="height:0;margin:0;overflow:hidden" aria-hidden="true"></p>
   </div>
   <div class="s-notes">
-    <p>Links is waar we in oktober stonden. Lees het voor, en klik dan voor de rechterkant.</p>
-    <p>Wat we zelf schreven: een Go-exporter van 1.500 regels en een script dat het dashboard genereert. Een AI-assistent deed het meeste typewerk. Wij bepaalden wat er gebouwd werd en lazen elke diff.</p>
-    <p>Het scannen is Kubescape, Grype en Syft. De context zijn twee publieke feeds.</p>
-    <p>Wat het niet is: een triage-workflow met audit trail, of een koppeling met tickets.</p>
+    <p>Links = oktober. Lees voor, klik dan voor de rechterkant</p>
+    <p>Zelf geschreven: Go-exporter van 1.500 regels + script dat het dashboard genereert</p>
+    <p>AI-assistent deed het meeste typewerk · wij bepaalden wat er gebouwd werd en lazen elke diff</p>
+    <p>Scannen: Kubescape, Grype, Syft · context: 2 publieke feeds</p>
+    <p>Niet: triage-workflow met audit trail · koppeling met tickets</p>
   </div>
 </section>
 
@@ -1354,11 +1383,11 @@ code{font-size:.92em}
     <p class="note build">Hardened images geven je minder CVE's om mee te beginnen. Je moet nog steeds zien wat er draait.</p>
   </div>
   <div class="s-notes">
-    <p>Nodes: Kubescape kan ook het filesystem van een node scannen, en dezelfde exporter en hetzelfde dashboard kunnen dat tonen. De release die we nodig hebben, 1.43.0, is upstream nog een open pull request.</p>
-    <p>Runtime-detectie: de node-agent kan ook alerten op verdacht gedrag. Dat is de Falco-kolom uit de tabel.</p>
-    <p>Triage: Kubescape heeft VulnerabilityExceptionPolicy, een uitzondering die je in Git bijhoudt. Pas als dat niet genoeg is: Dependency-Track of DefectDojo bovenop deze data, niet in plaats ervan.</p>
-    <p>Upstream: het liefst hoeft niemand anders deze exporter te schrijven.</p>
-    <p>Klik voor de laatste regel: hardened base images helpen, ze maken de lijst korter. Ze vertellen je niet wat geladen of bereikbaar is.</p>
+    <p>Nodes: Kubescape scant ook node-filesystems · zelfde exporter + dashboard · heeft 1.43.0 nodig, upstream nog een open PR</p>
+    <p>Runtime-detectie: node-agent alert op verdacht gedrag · de Falco-kolom</p>
+    <p>Triage: VulnerabilityExceptionPolicy, in Git · pas als dat niet genoeg is: Dependency-Track of DefectDojo erbovenop, niet in plaats ervan</p>
+    <p>Upstream: het liefst schrijft niemand anders deze exporter</p>
+    <p>Klik, laatste regel: hardened base images maken de lijst korter · vertellen niet wat geladen of bereikbaar is</p>
   </div>
 </section>
 
@@ -1374,8 +1403,10 @@ code{font-size:.92em}
     <a class="qr" href="https://github.com/warpnet/kubescape-findings-exporter"><img src="../img/qr-code.png" alt="QR-code naar de code op GitHub">De code<small>github.com/warpnet/kubescape-findings-exporter</small></a>
   </div>
   <div class="s-notes">
-    <p>Vroeger was de lijm schrijven het meeste werk. Dit keer zat het meeste werk in bepalen welke vraag we beantwoord wilden hebben. Elke ontwerpkeuze volgde daaruit.</p>
-    <p>Linker QR: de lange versie met elke query en rule. Rechter QR: de exporter, chart, dashboards en alerts. Apache 2.0.</p>
+    <p>Vroeger: de lijm was het meeste werk</p>
+    <p>Nu: bepalen welke vraag je beantwoord wilt hebben · elke ontwerpkeuze volgde daaruit</p>
+    <p>Linker QR: lange versie, elke query en rule</p>
+    <p>Rechter QR: exporter, chart, dashboards, alerts · Apache 2.0</p>
     <p>Vragen?</p>
   </div>
 </section>
